@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BIADA Group | Construction & Development in Iraq</title>
+<meta name="description" content="BIADA Group delivers structure, finishing, mechanical, interior design and project management services in Iraq.">
+<style>
+  :root{
+    --navy:#0B1F4B;
+    --navy-d:#06142F;
+    --navy-l:#16336E;
+    --lime:#D7F113;
+    --lime-d:#B5CC0C;
+    --white:#FFFFFF;
+    --cream:#F4F6FA;
+    --cream-2:#EAEFF7;
+    --ink:#1B2433;
+    --muted:#5F6B7D;
+    --line:#D9E0EC;
+    --serif:Georgia,"Times New Roman",serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:110px}
+  body{font-family:var(--sans);color:var(--ink);background:var(--cream);line-height:1.7;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .container{width:min(1200px,90%);margin-inline:auto}
+  section{padding:104px 0}
+  h1,h2,h3{line-height:1.18;color:var(--navy);font-family:var(--serif);font-weight:400}
+  .kicker{display:block;color:var(--navy);font-weight:700;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;margin-bottom:1rem;font-family:var(--sans)}
+  .section-head{max-width:700px;margin:0 auto 3.5rem;text-align:center}
+  .section-head h2{font-size:clamp(2rem,3.4vw,2.8rem);margin-bottom:1rem}
+  .section-head p{color:var(--muted)}
+  .rule{display:block;width:44px;height:3px;background:var(--lime);margin:1.2rem 0 0}
+  .section-head .rule{margin:1.2rem auto 0}
+  .link-arrow{display:inline-flex;gap:.6rem;align-items:center;font-weight:700;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--navy);border-bottom:2px solid var(--lime);padding-bottom:.2rem}
+  .link-arrow:hover{color:var(--navy-l)}
+
+  /* Buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;padding:1rem 1.9rem;font-weight:700;font-size:.78rem;letter-spacing:.16em;border:1px solid transparent;cursor:pointer;transition:.25s;font-family:inherit;text-transform:uppercase}
+  .btn-lime{background:var(--lime);color:var(--navy)}
+  .btn-lime:hover{background:var(--lime-d)}
+  .btn-line{background:transparent;color:var(--navy);border-color:var(--navy)}
+  .btn-line:hover{background:var(--navy);color:#fff}
+
+  /* Hero */
+  .hero{position:relative;height:100vh;min-height:680px;max-height:1000px;color:#fff;overflow:hidden;background:var(--navy-d)}
+  .slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.04);transition:opacity 1.2s ease,transform 8s ease}
+  .slide.active{opacity:1;transform:scale(1)}
+  .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(6,20,47,.9) 0%,rgba(11,31,75,.55) 45%,rgba(11,31,75,.15) 100%)}
+  .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:180px;z-index:1;background:linear-gradient(to top,rgba(6,20,47,.75),transparent)}
+
+  /* Header */
+  .header-bar{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:2rem;padding:1.8rem 4%;background:transparent}
+  .brand{display:flex;align-items:center}
+  .logo{height:58px;width:auto}
+  .nav-links{display:flex;align-items:center;gap:1.7rem;list-style:none}
+  .nav-links a{color:#fff;font-weight:500;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;position:relative;padding:.3rem 0}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:2px;background:var(--lime);transition:.3s}
+  .nav-links a:hover::after,.nav-links a.active::after{width:100%}
+  .nav-cta{border:1px solid var(--lime);padding:.75rem 1.1rem;color:var(--lime)!important;font-weight:700!important;white-space:nowrap}
+  .nav-cta:hover{background:var(--lime);color:var(--navy)!important}
+  .nav-cta::after{display:none}
+  .burger{display:none;background:none;border:none;cursor:pointer;width:44px;height:44px;flex-direction:column;justify-content:center;gap:6px;margin-left:auto}
+  .burger span{display:block;height:2px;width:26px;margin-inline:auto;background:#fff}
+
+  /* Hero content */
+  .hero-content{position:absolute;left:0;right:0;top:52%;transform:translateY(-50%);z-index:5}
+  .hero h1{color:#fff;font-size:clamp(2.6rem,5vw,4.3rem);line-height:1.1;max-width:720px;margin-bottom:1.4rem}
+  .hero-sub{font-size:clamp(1rem,1.4vw,1.15rem);color:#e6ecf7;margin-bottom:1.4rem;max-width:560px}
+  .hero-tag{max-width:560px;color:var(--lime);font-weight:700;font-size:clamp(1.05rem,1.6vw,1.3rem);font-family:var(--serif);margin-bottom:.3rem}
+  .hero-tag-sub{max-width:560px;color:#c9d4ea;margin-bottom:2.4rem;font-size:.98rem}
+  .hero-intro{transition:opacity .9s ease}
+  .hero-intro.hide{opacity:0;pointer-events:none}
+  .scroll-cue{position:absolute;left:5%;bottom:2.6rem;z-index:6;width:26px;height:40px;border:1px solid rgba(255,255,255,.6);border-radius:14px;display:flex;justify-content:center;padding-top:8px}
+  .scroll-cue::after{content:"";width:3px;height:8px;border-radius:2px;background:var(--lime)}
+  .slide-name{position:absolute;left:calc(5% + 50px);bottom:2.7rem;z-index:10;color:#fff;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.72rem;border-left:2px solid var(--lime);padding-left:.9rem}
+  .ctrl{position:absolute;right:5%;bottom:2.2rem;z-index:10;display:flex;gap:.6rem}
+  .ctrl button{width:46px;height:46px;border:1px solid rgba(255,255,255,.4);background:rgba(6,20,47,.3);color:#fff;font-size:1.2rem;cursor:pointer;transition:.25s;display:grid;place-items:center}
+  .ctrl button:hover{background:var(--lime);border-color:var(--lime);color:var(--navy)}
+  .dots{position:absolute;right:5%;bottom:6.2rem;z-index:10;display:flex;gap:.6rem}
+  .dots button{width:9px;height:9px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:transparent;cursor:pointer;transition:.25s;padding:0}
+  .dots button.on{background:var(--lime);border-color:var(--lime)}
+
+  /* Stats bar */
+  .stats{background:var(--white);border-bottom:1px solid var(--line)}
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+  .stat{text-align:center;padding:2.8rem 1rem;border-left:1px solid var(--line)}
+  .stat:first-child{border-left:none}
+  .stat .ico{width:26px;height:26px;margin:0 auto .8rem;color:var(--navy)}
+  .stat .num{font-family:var(--serif);font-size:2.5rem;color:var(--navy);line-height:1.1;font-variant-numeric:tabular-nums}
+  .stat .lbl{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-top:.5rem}
+  .stat .sub{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:.2rem}
+
+  /* About (light) */
+  .about{background:var(--white);color:var(--ink);padding:0}
+  .about-grid{display:grid;grid-template-columns:1fr 1.1fr}
+  .about-img{display:flex;align-items:center;justify-content:center;padding:96px 6%;background:var(--cream)}
+  .about-img img{width:100%;max-width:420px;height:340px;object-fit:cover;border-radius:10px;box-shadow:0 20px 40px rgba(11,31,75,.15)}
+  .about-text{padding:96px 7%;display:flex;flex-direction:column;justify-content:center}
+  .about h2{color:var(--navy);font-size:clamp(2rem,3vw,2.7rem);margin-bottom:1.2rem}
+  .about p{color:var(--muted);margin-bottom:1rem;font-size:.95rem}
+  .about .kicker{color:var(--navy)}
+  .about-lead{color:var(--navy-l);font-size:1.1rem;font-weight:600;margin-bottom:.8rem}
+
+  /* Services */
+  .services{background:var(--cream)}
+  .services-top{display:grid;grid-template-columns:1fr 1.6fr;gap:4rem;align-items:start;margin-bottom:3.5rem}
+  .services-top h2{font-size:clamp(2rem,3.2vw,2.7rem)}
+  .services-top p{color:var(--muted);margin-bottom:1.6rem;font-size:.95rem}
+  .svc-grid{display:grid;grid-template-columns:repeat(5,1fr)}
+  .svc{padding:1.5rem 1.4rem;text-align:center;border-left:1px solid var(--line);transition:.3s}
+  .svc:first-child{border-left:none}
+  .svc:hover{background:var(--cream-2)}
+  .svc-img{width:100%;height:150px;object-fit:cover;margin-bottom:1.2rem}
+  .svc-icon{width:48px;height:48px;margin:0 auto 1rem;color:var(--navy)}
+  .svc-icon svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+  .svc:hover .svc-icon{color:var(--navy-l)}
+  .svc h3{font-family:var(--sans);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.9rem;font-weight:700;color:var(--navy)}
+  .svc p{color:var(--muted);font-size:.86rem;line-height:1.6}
+  .svc.svc-highlight{background:var(--navy);outline:2px solid var(--lime);outline-offset:-2px}
+  .svc.svc-highlight h3,.svc.svc-highlight p{color:#fff}
+  .svc.svc-highlight .svc-icon{color:var(--lime)}
+  .svc.svc-highlight:hover{background:var(--navy-l)}
+  .svc-tag{display:inline-block;background:var(--lime);color:var(--navy);font-size:.6rem;font-weight:800;letter-spacing:.16em;padding:.25rem .6rem;margin-bottom:.8rem}
+
+  /* BIADAGO (navy) */
+  .biadago{background:var(--navy);color:#fff;padding:96px 0;position:relative;overflow:hidden}
+  .biadago::after{content:"BIADAGO";position:absolute;right:-2%;bottom:-18px;font-family:var(--sans);font-weight:800;font-size:clamp(5rem,16vw,14rem);color:rgba(215,241,19,.06);letter-spacing:.04em;line-height:1;pointer-events:none}
+  .bg-head{max-width:760px;position:relative;z-index:1}
+  .bg-logo{display:inline-block;background:var(--lime);color:var(--navy);font-family:var(--sans);font-weight:800;letter-spacing:.12em;font-size:clamp(2.2rem,5vw,3.6rem);padding:.15rem .8rem;margin-bottom:1.4rem}
+  .biadago h2{color:#fff;font-size:clamp(2rem,3.4vw,2.8rem);margin-bottom:1rem}
+  .biadago .head-text{color:#c9d4ea;font-size:1rem;max-width:620px}
+  .bg-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:3rem;position:relative;z-index:1}
+  .bg-step{border:1px solid rgba(215,241,19,.4);padding:1.8rem 1.4rem;background:rgba(255,255,255,.03)}
+  .bg-step .bg-no{font-family:var(--serif);color:var(--lime);font-size:1.8rem;line-height:1;margin-bottom:.8rem}
+  .bg-step h3{font-family:var(--sans);color:#fff;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.5rem}
+  .bg-step p{color:#c9d4ea;font-size:.86rem}
+  .nav-bg{color:var(--navy)!important;background:var(--lime);font-weight:800!important;padding:.6rem .9rem}
+  .nav-bg::after{display:none}
+  .nav-bg:hover{background:#fff}
+
+  /* Projects */
+  .projects{background:var(--cream-2)}
+  .proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+  .proj{position:relative;height:380px;overflow:hidden;display:block;background:var(--navy)}
+  .proj img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+  .proj:hover img{transform:scale(1.05)}
+  .proj::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(6,20,47,.92) 0%,rgba(6,20,47,0) 60%)}
+  .proj-info{position:absolute;left:0;right:0;bottom:0;padding:1.6rem;z-index:2;color:#fff}
+  .proj-info h3{color:#fff;font-size:1.4rem;margin-bottom:.2rem}
+  .proj-info span{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#c9d4ea;font-weight:600}
+  .badge{position:absolute;top:16px;left:16px;z-index:3;padding:.35rem .8rem;font-size:.65rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;background:var(--lime);color:var(--navy)}
+  .badge.done{background:var(--navy);color:var(--lime)}
+  .proj-foot{text-align:center;margin-top:3rem}
+
+  /* Process */
+  .process{background:var(--cream)}
+  .process-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:4rem;align-items:center}
+  .process h2{font-size:clamp(2rem,3vw,2.6rem);margin-bottom:1rem}
+  .process-intro p{color:var(--muted);margin-bottom:2.4rem;font-size:.95rem}
+  .steps{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:1rem}
+  .steps::before{content:"";position:absolute;top:8px;left:6%;right:6%;height:1px;background:var(--navy)}
+  .step{position:relative}
+  .step .dot{width:14px;height:14px;background:var(--lime);border:1px solid var(--navy);transform:rotate(45deg);position:relative;z-index:1;margin-bottom:1.2rem}
+  .step .no{font-size:.68rem;color:var(--muted);font-weight:700;letter-spacing:.12em}
+  .step h3{font-family:var(--sans);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;margin:.3rem 0 .5rem;font-weight:700;color:var(--navy)}
+  .step p{color:var(--muted);font-size:.76rem;line-height:1.55}
+  .process-img img{width:100%;height:460px;object-fit:cover}
+
+  /* Values (navy) */
+  .values{background:var(--navy);color:#fff}
+  .values .section-head h2{color:#fff}
+  .values .section-head p{color:#c9d4ea}
+  .values .kicker{color:var(--lime)}
+  .values .rule{background:var(--lime)}
+  .val-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1.2rem}
+  .val{background:var(--white);padding:2.2rem 1.5rem;border-top:3px solid var(--lime);transition:.3s}
+  .val:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.25)}
+  .val-no{font-family:var(--serif);font-size:1.9rem;color:var(--navy);line-height:1;margin-bottom:1rem}
+  .val h3{font-family:var(--sans);font-size:.9rem;font-weight:700;margin-bottom:.6rem;color:var(--navy)}
+  .val p{color:var(--muted);font-size:.85rem}
+
+  /* Clients logo slider */
+  .clients{background:var(--white);padding:72px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden}
+  .clients .section-head{margin-bottom:2.5rem}
+  .logo-marquee{overflow:hidden;-webkit-mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent)}
+  .logo-track{display:flex;width:max-content;animation:logo-scroll 40s linear infinite}
+  .logo-marquee:hover .logo-track{animation-play-state:paused}
+  .logo-item{flex:0 0 auto;width:200px;height:110px;display:flex;align-items:center;justify-content:center;padding:0 1.5rem;background:var(--navy);border-right:1px solid var(--line)}
+  .logo-item img{max-width:100%;max-height:72px;width:auto;height:auto;object-fit:contain;filter:grayscale(100%);opacity:.7;transition:.3s}
+  .logo-item:hover img{filter:none;opacity:1}
+  @keyframes logo-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){.logo-track{animation:none}}
+
+  /* Media */
+  .media{background:var(--cream)}
+  .media-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+  .media-item{position:relative;height:300px;overflow:hidden}
+  .media-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+  .media-item:hover img{transform:scale(1.05)}
+  .media-item figcaption{position:absolute;left:0;right:0;bottom:0;padding:1rem 1.2rem;background:linear-gradient(to top,rgba(6,20,47,.92),transparent);color:#fff;font-size:.85rem;letter-spacing:.06em}
+
+  /* Contact (navy) */
+  .contact{background:var(--navy-d);color:#fff}
+  .contact h2{color:#fff}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+  .contact p{color:#c9d4ea;margin-bottom:2rem;font-size:.95rem}
+  .contact .kicker{color:var(--lime)}
+  .contact .rule{background:var(--lime)}
+  .info-row{display:flex;gap:1rem;align-items:center;margin-bottom:1.4rem}
+  .info-row .ic{flex:0 0 46px;height:46px;border:1px solid var(--lime);color:var(--lime);display:grid;place-items:center;font-size:1rem}
+  .info-row small{display:block;color:#9fb1d4;font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+  .info-row a{font-weight:500;font-size:1rem}
+  .info-row a:hover{color:var(--lime)}
+  .contact-form{background:var(--white);padding:2.6rem;color:var(--ink);border-top:3px solid var(--lime)}
+  .contact-form h3{margin-bottom:1.2rem;font-size:1.6rem}
+
+  /* Footer (navy) */
+  footer{background:var(--navy);color:#aebbd6;padding:4.5rem 0 1.6rem;border-top:1px solid rgba(255,255,255,.06)}
+  .foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:2.5rem;margin-bottom:3rem}
+  footer h4{color:var(--lime);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:1.2rem;font-family:var(--sans);font-weight:700}
+  footer ul{list-style:none}
+  footer li{margin-bottom:.6rem;font-size:.9rem}
+  footer li a:hover{color:var(--lime)}
+  .foot-logo{display:inline-block;background:#fff;padding:.6rem 1rem;margin-bottom:1rem}
+  .foot-logo .logo{height:48px}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:1.5rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:.8rem}
+
+  /* Side tab, WhatsApp, info drawer */
+  .side-form{position:fixed;right:0;top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;background:var(--lime);color:var(--navy);padding:1.4rem .9rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:.72rem;cursor:pointer;z-index:150;border:none;font-family:inherit}
+  .side-form:hover{background:var(--navy);color:var(--lime)}
+  .whatsapp{position:fixed;right:0;bottom:120px;width:56px;height:56px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:1.5rem;z-index:150;transition:.25s}
+  .whatsapp:hover{background:#25D366}
+  .drawer{position:fixed;top:0;right:0;height:100vh;width:min(440px,92%);background:var(--cream);z-index:300;box-shadow:-12px 0 36px rgba(0,0,0,.2);transform:translateX(100%);transition:transform .4s ease;padding:2.6rem 2.2rem;overflow-y:auto}
+  .drawer.open{transform:none}
+  .drawer-close{position:absolute;top:1rem;right:1.2rem;background:none;border:none;font-size:1.8rem;cursor:pointer;color:var(--navy)}
+  .drawer h3{font-size:1.6rem;margin-bottom:.4rem}
+  .drawer > p{color:var(--muted);margin-bottom:1.6rem;font-size:.95rem}
+  .field{margin-bottom:1rem}
+  label{display:block;font-size:.82rem;font-weight:700;color:var(--navy);margin-bottom:.35rem;letter-spacing:.04em}
+  input,select,textarea{width:100%;padding:.85rem 1rem;border:1px solid var(--line);font:inherit;background:var(--white);color:var(--ink)}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--lime-d)}
+  textarea{min-height:110px;resize:vertical}
+  .drawer .btn,.contact-form .btn{width:100%}
+  .form-ok{display:none;margin-top:1rem;padding:.9rem;background:#F6FBD3;color:var(--navy);font-weight:600}
+
+  /* Reveal */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* Responsive */
+  @media (max-width:1100px){
+    .nav-links{gap:1.1rem}
+    .nav-links a{font-size:.64rem}
+    .svc-grid{grid-template-columns:repeat(3,1fr)}
+    .svc:nth-child(4){border-left:none}
+    .val-grid{grid-template-columns:repeat(3,1fr)}
+  }
+  @media (max-width:900px){
+    .header-bar{padding:1.2rem 5%}
+    .logo{height:46px}
+    .nav-links,.nav-cta{display:none}
+    .burger{display:flex}
+    .nav-links.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--navy);padding:1.6rem 5%;gap:1.2rem;align-items:flex-start}
+    .hero-content{transform:translateY(-40%)}
+    .ctrl{right:5%;bottom:1.8rem}
+    .dots{right:auto;left:50%;transform:translateX(-50%);bottom:5.6rem}
+    .slide-name{bottom:2.9rem;left:calc(5% + 50px);font-size:.66rem}
+    .scroll-cue{display:none}
+    .services-top,.process-grid,.contact-grid,.about-grid{grid-template-columns:1fr;gap:2.5rem}
+    .about-img{padding:64px 7% 0}
+    .about-img img{height:300px}
+    .about-text{padding:48px 7% 64px}
+    .proj-grid{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr 1fr;gap:2rem}
+    .steps::before{display:none}
+    .media-grid{grid-template-columns:1fr 1fr}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .bg-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:640px){
+    section{padding:72px 0}
+    .stats-grid{grid-template-columns:1fr 1fr}
+    .stat:nth-child(3){border-left:none}
+    .svc-grid,.val-grid,.proj-grid,.media-grid,.checks,.foot-grid{grid-template-columns:1fr}
+    .svc{border-left:none;border-top:1px solid var(--line)}
+    .proj{height:300px}
+    .steps{grid-template-columns:1fr}
+    .hero-content .btn{width:100%}
+    .side-form{font-size:.66rem;padding:1rem .6rem}
+    .bg-grid{grid-template-columns:1fr}
+    .logo-item{width:160px;height:90px}
+  }
+</style>
+</head>
+<body>
+
+<main>
+<!-- HOME: hero slideshow -->
+<section class="hero" id="home" style="padding:0">
+  <div class="slide active" style="background-image:url('images/city-image.jpg')"></div>
+  <div class="slide" style="background-image:url('images/project-a-al-fakher.jpg')"></div>
+  <div class="slide" style="background-image:url('images/project-b-qaiwan-heights.jpg')"></div>
+  <div class="slide" style="background-image:url('images/project-c-al-rawan.jpg')"></div>
+  <div class="slide" style="background-image:url('images/project-d-abasly.jpg')"></div>
+
+  <header class="header-bar">
+    <a href="#home" class="brand" aria-label="BIADA Construction home"><img class="logo" src="images/biada-logo.jpg" alt="BIADA Construction logo"></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#biadago" class="nav-bg">BIADAGO</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a class="nav-cta" href="#contact">Get a consultation</a></li>
+    </ul>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </header>
+
+  <div class="hero-content hero-intro" id="heroIntro">
+    <div class="container">
+      <h1>Building Visions. Delivering Excellence.</h1>
+      <p class="hero-sub">Driven by quality, innovation, and technical excellence.</p>
+      <p class="hero-tag">Your Vision. Our Construction Expertise.</p>
+      <p class="hero-tag-sub">From concept to completion, we deliver integrated construction and engineering solutions built to last.</p>
+      <a href="#projects" class="btn btn-lime">Explore Our Projects &rarr;</a>
+    </div>
+  </div>
+
+  <div class="scroll-cue" aria-hidden="true"></div>
+
+  <div class="dots" id="dots">
+    <button class="on" aria-label="Slide 1"></button>
+    <button aria-label="Slide 2"></button>
+    <button aria-label="Slide 3"></button>
+    <button aria-label="Slide 4"></button>
+    <button aria-label="Slide 5"></button>
+  </div>
+  <div class="slide-name" id="slideName">BIADA Group</div>
+  <div class="ctrl">
+    <button id="prev" aria-label="Previous">&#8249;</button>
+    <button id="next" aria-label="Next">&#8250;</button>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="container stats-grid">
+    <div class="stat reveal"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><div class="num" data-target="12" data-suffix="+">12+</div><div class="lbl">Years</div><div class="sub">Experience</div></div>
+    <div class="stat reveal"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 21V9l8-5 8 5v12M9 21v-6h6v6"/></svg><div class="num" data-target="17" data-suffix="">17</div><div class="lbl">Completed</div><div class="sub">Projects</div></div>
+    <div class="stat reveal"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 21h18M5 21V8l7-4v17M12 21V11h7v10M8 11h1M8 14h1M8 17h1M15 14h1M15 17h1"/></svg><div class="num" data-target="2600" data-suffix="+">2,600+</div><div class="lbl">Residential</div><div class="sub">Units</div></div>
+    <div class="stat reveal"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg><div class="num" data-target="5" data-suffix="">5</div><div class="lbl">Offices</div><div class="sub">In 2 countries</div></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-img reveal">
+      <img src="images/about-biada-1.jpg" alt="BIADA Group construction works">
+    </div>
+    <div class="about-text reveal">
+      <span class="kicker">About BIADA</span>
+      <h2>Building with Purpose. Delivering with Excellence.</h2>
+      <p class="about-lead">Engineering progress through quality, innovation and commitment.</p>
+      <p>BIADA Group delivers reliable construction and engineering solutions, from structural works to complete building and finishing projects. Our teams combine technical expertise with professional management, with quality, safety and efficiency at the centre of every job.</p>
+      <p>We build lasting value for our clients and contribute to the development of the communities we work in.</p>
+      <a href="#contact" class="btn btn-lime" style="align-self:flex-start">Work with us &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="services-top reveal">
+      <div>
+        <span class="kicker">Our Sectors</span>
+        <h2>From Foundation<br>to Handover</h2>
+        <span class="rule"></span>
+      </div>
+      <div>
+        <p>Five core disciplines carry each project from the first structural element to final handover. Each one is planned, supervised and reported against the same quality standard.</p>
+        <a href="#contact" class="link-arrow">Discuss your project &rarr;</a>
+      </div>
+    </div>
+    <div class="svc-grid">
+      <div class="svc reveal">
+        <img class="svc-img" src="images/sector-structure.jpg" alt="Structure works">
+        <div class="svc-icon"><svg viewBox="0 0 64 64"><path d="M10 30L32 12l22 18M16 27v23h32V27M28 50V38h8v12"/></svg></div>
+        <h3>Structure</h3><p>Reinforced concrete and steel structures built to engineering drawings and load requirements.</p>
+      </div>
+      <div class="svc reveal">
+        <img class="svc-img" src="images/sector-finishing.jpg" alt="Finishing works">
+        <div class="svc-icon"><svg viewBox="0 0 64 64"><path d="M10 50h44M14 50L44 18M14 50V30M14 30h20M44 18l6 6M20 50v-8h8v8"/></svg></div>
+        <h3>Finishing</h3><p>Plastering, tiling, paint and facade finishes delivered to a consistent standard.</p>
+      </div>
+      <div class="svc reveal">
+        <img class="svc-img" src="images/sector-mep.jpg" alt="Mechanical, electrical and plumbing works">
+        <div class="svc-icon"><svg viewBox="0 0 64 64"><path d="M22 14l8 8-4 4-8-8zM30 22l20 20-6 6-20-20M38 18l8-4 4 4-4 8M12 48l10-10"/></svg></div>
+        <h3>Mechanical (MEP)</h3><p>HVAC, plumbing, fire protection and mechanical systems installed and tested.</p>
+      </div>
+      <div class="svc reveal">
+        <img class="svc-img" src="images/sector-interior.jpg" alt="Interior design works">
+        <div class="svc-icon"><svg viewBox="0 0 64 64"><path d="M16 30v-8a6 6 0 0 1 6-6h20a6 6 0 0 1 6 6v8M12 30h40v12H12zM16 42v6M48 42v6M12 30a4 4 0 0 0-4 4v4h8"/></svg></div>
+        <h3>Interior Design</h3><p>Functional, well-finished interiors coordinated with architecture and services.</p>
+      </div>
+      <div class="svc reveal svc-highlight">
+        <img class="svc-img" src="images/sector-management.jpg" alt="Project management on site">
+        <div class="svc-icon"><svg viewBox="0 0 64 64"><rect x="14" y="10" width="36" height="44" rx="2"/><path d="M22 22h20M22 30h20M22 38h12"/></svg></div>
+        <span class="svc-tag">BIADAGO</span>
+        <h3>Project Management</h3><p>Planning, scheduling, quality control and reporting across every phase (BIADAGO).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BIADAGO -->
+<section class="biadago" id="biadago">
+  <div class="container">
+    <div class="bg-head reveal">
+      <span class="bg-logo">BIADAGO</span>
+      <span class="kicker" style="color:var(--lime)">Our Online Construction Management System</span>
+      <h2>Smart Construction. Complete Project Control.</h2>
+      <p class="head-text">BiadaGO is an integrated construction management platform designed to bring every essential business and project operation into one intelligent system. From field management and quality control to finance, procurement, human resources and project performance, BiadaGO connects teams, simplifies workflows and provides a centralized view of project operations. The result is better coordination, improved productivity and smarter decision-making across every project.</p>
+    </div>
+    <div class="bg-grid">
+      <div class="bg-step reveal"><div class="bg-no">01</div><h3>Field Management</h3><p>Monitor site activities, work orders and construction progress while keeping project operations organized and under control.</p></div>
+      <div class="bg-step reveal"><div class="bg-no">02</div><h3>Quality Management</h3><p>Manage inspections, quality records, approvals and follow-up activities to support compliance and maintain construction standards.</p></div>
+      <div class="bg-step reveal"><div class="bg-no">03</div><h3>Finance &amp; Procurement</h3><p>Track revenue, expenses, profitability and procurement activities through integrated business and project management tools.</p></div>
+      <div class="bg-step reveal"><div class="bg-no">04</div><h3>Project Performance</h3><p>Monitor project progress, productivity, workforce, financial indicators and operational performance through one intelligent dashboard.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Our Work</span>
+      <h2>Selected Projects</h2>
+      <span class="rule"></span>
+      <p style="margin-top:1.2rem">An overview of our current and completed developments.</p>
+    </div>
+    <div class="proj-grid">
+      <a class="proj reveal" href="#projects">
+        <img src="images/project-a-al-fakher.jpg" alt="Al-Fakhir Residential Towers">
+        <span class="badge">In Progress</span>
+        <div class="proj-info"><h3>Al-Fakhir Residential Towers</h3><span>Baghdad, Iraq</span></div>
+      </a>
+      <a class="proj reveal" href="#projects">
+        <img src="images/project-b-qaiwan-heights.jpg" alt="Qaiwan Heights">
+        <span class="badge done">Completed</span>
+        <div class="proj-info"><h3>Qaiwan Heights</h3><span>Sulaimani, Iraq</span></div>
+      </a>
+      <a class="proj reveal" href="#projects">
+        <img src="images/project-d-abasly.jpg" alt="Abasly Towers">
+        <span class="badge">In Progress</span>
+        <div class="proj-info"><h3>Abasly Towers</h3><span>Baghdad, Iraq</span></div>
+      </a>
+      <a class="proj reveal" href="#projects">
+        <img src="images/project-c-al-rawan.jpg" alt="Al Rawan Complex">
+        <span class="badge">In Progress</span>
+        <div class="proj-info"><h3>Al Rawan Complex</h3><span>Baghdad, Iraq</span></div>
+      </a>
+      <a class="proj reveal" href="#projects">
+        <img src="images/project-e-al-mansor.jpg" alt="Millnuim Project">
+        <span class="badge">In Progress</span>
+        <div class="proj-info"><h3>Millnuim Project</h3><span>Baghdad, Iraq</span></div>
+      </a>
+    </div>
+    <div class="proj-foot reveal"><a href="#contact" class="link-arrow">Start a project with us &rarr;</a></div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="container process-grid">
+    <div class="process-intro reveal">
+      <span class="kicker">Our Process</span>
+      <h2>A Structured Path<br>From Start to Finish</h2>
+      <span class="rule" style="margin-bottom:1.6rem"></span>
+      <p>Every project follows a documented sequence, with method statements, inspection and test plans, and transparent reporting at each stage.</p>
+      <div class="steps">
+        <div class="step"><div class="dot"></div><div class="no">01</div><h3>Mobilise</h3><p>Site set-up, safety plan and resources.</p></div>
+        <div class="step"><div class="dot"></div><div class="no">02</div><h3>Plan</h3><p>Schedules, drawings and method statements.</p></div>
+        <div class="step"><div class="dot"></div><div class="no">03</div><h3>Build</h3><p>Works executed under daily supervision.</p></div>
+        <div class="step"><div class="dot"></div><div class="no">04</div><h3>Inspect</h3><p>Quality checks and approvals at each stage.</p></div>
+        <div class="step"><div class="dot"></div><div class="no">05</div><h3>Handover</h3><p>Testing, documentation and final delivery.</p></div>
+      </div>
+    </div>
+    <div class="process-img reveal">
+      <img src="images/sector-finishing.jpg" alt="BIADA finishing works">
+    </div>
+  </div>
+</section>
+
+<!-- CORE VALUES (navy) -->
+<section class="values" id="values">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Our Core Values</span>
+      <h2>The Principles Behind Every Project</h2>
+      <span class="rule"></span>
+    </div>
+    <div class="val-grid">
+      <div class="val reveal"><div class="val-no">01</div><h3>Quality and Excellence</h3><p>Careful supervision, sound engineering practice and continuous improvement ensure each project meets technical requirements and client expectations.</p></div>
+      <div class="val reveal"><div class="val-no">02</div><h3>Innovation and Development</h3><p>Modern construction methods and effective project management systems help us deliver results that are more efficient and dependable.</p></div>
+      <div class="val reveal"><div class="val-no">03</div><h3>Health, Safety and Environment</h3><p>We build a strong safety culture, responsible site practices and environmental awareness into every stage of construction.</p></div>
+      <div class="val reveal"><div class="val-no">04</div><h3>Integrity and Accountability</h3><p>We act with honesty, transparency and responsibility, and we stand behind our commitments, decisions and project outcomes.</p></div>
+      <div class="val reveal"><div class="val-no">05</div><h3>Partnership and Trust</h3><p>We work closely with clients, consultants, subcontractors and partners to build cooperation grounded in mutual respect and trust.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTS -->
+<section class="clients" id="clients">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">Our Partners</span>
+      <h2>Companies We Work For</h2>
+      <span class="rule"></span>
+    </div>
+  </div>
+  <div class="logo-marquee">
+    <div class="logo-track" id="logoTrack">
+      <div class="logo-item"><img src="images/client-1.png" alt="Client 1 logo"></div>
+      <div class="logo-item"><img src="images/client-2.png" alt="Client 2 logo"></div>
+      <div class="logo-item"><img src="images/client-3.png" alt="Client 3 logo"></div>
+      <div class="logo-item"><img src="images/client-4.png" alt="Client 4 logo"></div>
+      <div class="logo-item"><img src="images/client-5.png" alt="Client 5 logo"></div>
+      <div class="logo-item"><img src="images/client-6.png" alt="Client 6 logo"></div>
+      <div class="logo-item"><img src="images/client-7.png" alt="Client 7 logo"></div>
+      <div class="logo-item"><img src="images/client-8.png" alt="Client 8 logo"></div>
+    </div>
+  </div>
+</section>
+
+<!-- MEDIA -->
+<section class="media" id="media">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Media</span>
+      <h2>Site Gallery</h2>
+      <span class="rule"></span>
+      <p style="margin-top:1.2rem">Recent progress from our sites.</p>
+    </div>
+    <div class="media-grid">
+      <figure class="media-item reveal"><img src="images/sector-structure.jpg" alt="Structural works"><figcaption>Structural works</figcaption></figure>
+      <figure class="media-item reveal"><img src="images/sector-finishing.jpg" alt="Finishing works"><figcaption>Finishing works</figcaption></figure>
+      <figure class="media-item reveal"><img src="images/sector-mep.jpg" alt="Mechanical, electrical and plumbing works"><figcaption>Mechanical (MEP)</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT (navy) -->
+<section class="contact" id="contact">
+  <div class="container contact-grid">
+    <div class="reveal">
+      <span class="kicker">Contact</span>
+      <h2 style="margin-bottom:1rem">Let's Plan Your Project</h2>
+      <span class="rule" style="margin-bottom:1.6rem"></span>
+      <p>Share your requirements and our team will get back to you with next steps.</p>
+      <div class="info-row"><div class="ic">&#9742;</div><div><small>Phone</small><a href="tel:+902166066490">+90 216 606 6490</a></div></div>
+      <div class="info-row"><div class="ic">&#9993;</div><div><small>Email</small><a href="mailto:info@biadagroup.com">info@biadagroup.com</a></div></div>
+    </div>
+    <div class="contact-form reveal">
+      <h3>Send a Message</h3>
+      <form data-form>
+        <div class="field"><label for="c-name">Full name</label><input id="c-name" type="text" required></div>
+        <div class="field"><label for="c-email">Email</label><input id="c-email" type="email" required></div>
+        <div class="field"><label for="c-msg">Project details</label><textarea id="c-msg"></textarea></div>
+        <button class="btn btn-lime" type="submit">Send Message</button>
+        <div class="form-ok">Thank you. Your message has been received.</div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- Footer (navy) -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <a href="#home" class="foot-logo"><img class="logo" src="images/biada-logo.jpg" alt="BIADA Construction logo"></a>
+        <p>Building with Purpose. Delivering with Excellence.</p>
+      </div>
+      <div><h4>Company</h4><ul><li><a href="#about">About us</a></li><li><a href="#values">Core values</a></li><li><a href="#process">Our process</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      <div><h4>Services</h4><ul><li><a href="#services">Structure</a></li><li><a href="#services">Finishing</a></li><li><a href="#services">Mechanical (MEP)</a></li><li><a href="#services">Interior Design</a></li><li><a href="#biadago">BIADAGO</a></li></ul></div>
+      <div><h4>Get in touch</h4><ul><li>+90 216 606 6490</li><li>info@biadagroup.com</li><li><a href="https://www.biadagroup.com" target="_blank" rel="noopener">biadagroup.com</a></li></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; BIADA Group. All rights reserved.</span>
+      <span>Privacy · Terms</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Side tab, WhatsApp, info drawer -->
+<button class="side-form" id="openForm">Information Form</button>
+<a class="whatsapp" href="https://wa.me/902166066490" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">&#9742;</a>
+
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <button class="drawer-close" id="closeForm" aria-label="Close">&times;</button>
+  <h3>Information Form</h3>
+  <p>Leave your details and we will send you project information.</p>
+  <form data-form>
+    <div class="field"><label for="i-name">Full name</label><input id="i-name" type="text" required></div>
+    <div class="field"><label for="i-phone">Phone</label><input id="i-phone" type="tel"></div>
+    <div class="field"><label for="i-email">Email</label><input id="i-email" type="email" required></div>
+    <div class="field"><label for="i-type">Interested in</label>
+      <select id="i-type"><option>Structure</option><option>Finishing</option><option>Mechanical (MEP)</option><option>Interior Design</option><option>Project Management</option><option>BIADAGO</option></select>
+    </div>
+    <button class="btn btn-lime" type="submit">Submit</button>
+    <div class="form-ok">Thank you. We will contact you shortly.</div>
+  </form>
+</aside>
+
+<script>
+  // Slideshow with project names
+  const slides = document.querySelectorAll('.slide');
+  const dots = document.querySelectorAll('#dots button');
+  const slideName = document.getElementById('slideName');
+  const heroIntro = document.getElementById('heroIntro');
+  const slideNames = [
+    'BIADA Group',
+    'Al-Fakhir Residential Towers',
+    'Qaiwan Heights',
+    'Al Rawan Complex',
+    'Abasly Towers'
+  ];
+  let idx = 0, timer;
+  function show(i){
+    idx = (i + slides.length) % slides.length;
+    slides.forEach((s, n) => s.classList.toggle('active', n === idx));
+    dots.forEach((d, n) => d.classList.toggle('on', n === idx));
+    slideName.textContent = slideNames[idx];
+    heroIntro.classList.toggle('hide', idx !== 0);
+  }
+  function start(){ clearInterval(timer); timer = setInterval(() => show(idx + 1), 6000); }
+  document.getElementById('next').addEventListener('click', () => { show(idx + 1); start(); });
+  document.getElementById('prev').addEventListener('click', () => { show(idx - 1); start(); });
+  dots.forEach((d, n) => d.addEventListener('click', () => { show(n); start(); }));
+  start();
+
+  // Mobile menu
+  const burger = document.getElementById('burger');
+  const navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open);
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // Information drawer
+  const drawer = document.getElementById('drawer');
+  document.getElementById('openForm').addEventListener('click', () => { drawer.classList.add('open'); drawer.setAttribute('aria-hidden','false'); });
+  document.getElementById('closeForm').addEventListener('click', () => { drawer.classList.remove('open'); drawer.setAttribute('aria-hidden','true'); });
+
+  // Forms (front-end only: backend connection still to be added)
+  document.querySelectorAll('[data-form]').forEach(f => f.addEventListener('submit', e => {
+    e.preventDefault();
+    f.querySelector('.form-ok').style.display = 'block';
+    f.reset();
+  }));
+
+  // Counting numbers: count up with easing, then settle on the final value
+  function countUp(el){
+    const target = Number(el.dataset.target);
+    const suffix = el.dataset.suffix || '';
+    const duration = 1800;
+    const startTime = performance.now();
+    el.textContent = '0' + suffix;
+    function tick(now){
+      const p = Math.min((now - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased).toLocaleString('en-US') + suffix;
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  const countIo = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { countUp(e.target); countIo.unobserve(e.target); }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.stat .num').forEach(el => countIo.observe(el));
+
+  // Reveal on scroll
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Clients logo slider: repeat the logos so the loop never shows an empty gap
+  const logoTrack = document.getElementById('logoTrack');
+  const logoBase = logoTrack.innerHTML;
+  logoTrack.innerHTML = logoBase;
+  const logoUnit = logoTrack.scrollWidth;
+  const logoReps = Math.max(1, Math.ceil(window.innerWidth / logoUnit));
+  logoTrack.innerHTML = logoBase.repeat(logoReps) + logoBase.repeat(logoReps);
+  logoTrack.style.animationDuration = Math.round((logoUnit * logoReps) / 60) + 's';
+</script>
+</body>
+</html>

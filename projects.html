@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects | BIADA Group</title>
+<style>
+  :root{
+    --navy:#0B1F4B;
+    --lime:#D7F113;
+    --cream:#F4F6FA;
+    --white:#FFFFFF;
+    --muted:#5A6478;
+    --line:#cfd6e4;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Segoe UI",Arial,sans-serif;color:var(--navy);background:var(--white);line-height:1.6;overflow-x:hidden}
+  a{text-decoration:none;color:inherit}
+  img{display:block;max-width:100%}
+
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.visible{opacity:1;transform:none}
+
+  /* ---------- Header ---------- */
+  .topbar{position:fixed;top:0;left:0;right:0;z-index:100;height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;background:var(--white);box-shadow:0 1px 0 rgba(11,31,75,.08)}
+  .topbar .logo img{height:44px;width:auto}
+  .nav{display:flex;align-items:center;gap:26px}
+  .nav a{font-size:13px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--navy);padding:6px 2px;border-bottom:2px solid transparent;transition:border-color .2s}
+  .nav a:hover{border-bottom-color:var(--lime)}
+  .nav a.active{background:var(--lime);padding:6px 8px;border-bottom-color:transparent}
+  .nav a.cta{border:1px solid var(--navy);padding:9px 14px;background:var(--navy);color:var(--lime)}
+  .nav a.cta:hover{background:var(--lime);color:var(--navy)}
+  .burger{width:44px;height:44px;background:none;border:0;cursor:pointer;display:none;flex-direction:column;justify-content:center;gap:7px}
+  .burger span{display:block;height:2px;background:var(--navy);width:100%}
+  .burger span:nth-child(2){width:70%}
+  .menu{position:fixed;inset:76px 0 0 0;background:var(--navy);color:var(--white);transform:translateX(100%);transition:transform .35s ease;padding:40px;z-index:99;overflow-y:auto}
+  .menu.open{transform:none}
+  .menu a{display:block;font-size:22px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+  .menu a:hover{color:var(--lime)}
+  @media (max-width:1100px){ .nav{display:none} .burger{display:flex} }
+
+  /* ---------- Page header band ---------- */
+  .page-head{background:var(--navy);color:var(--white);padding:150px 8% 90px;margin-top:0}
+  .page-head .eyebrow{display:inline-block;color:var(--navy);background:var(--lime);font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:4px 10px;border-radius:3px;margin-bottom:18px}
+  .page-head h1{font-size:50px;line-height:1.15;margin-bottom:14px}
+  .page-head p{font-size:17px;color:rgba(255,255,255,.85);max-width:720px}
+  .page-head .count-line{margin-top:28px;display:flex;gap:40px;flex-wrap:wrap}
+  .page-head .count-line div{border-left:3px solid var(--lime);padding-left:14px}
+  .page-head .count-line strong{display:block;font-size:34px;color:var(--lime);line-height:1.1}
+  .page-head .count-line span{font-size:14px;color:rgba(255,255,255,.8)}
+
+  /* ---------- Filter tabs ---------- */
+  .filters{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:76px;z-index:50}
+  .filters-inner{max-width:1300px;margin:0 auto;padding:0 8%;display:flex;gap:6px;overflow-x:auto}
+  .filter-btn{background:none;border:0;border-bottom:3px solid transparent;padding:20px 18px;font:inherit;font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);cursor:pointer;white-space:nowrap;transition:color .2s,border-color .2s}
+  .filter-btn:hover{color:var(--navy)}
+  .filter-btn.active{color:var(--navy);border-bottom-color:var(--lime)}
+  .filter-btn small{font-size:11px;color:var(--muted);margin-left:4px}
+
+  /* ---------- Project grid ---------- */
+  .projects{background:var(--cream);padding:70px 8% 90px}
+  .proj-grid{max-width:1300px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:28px}
+  .card{background:var(--white);border-radius:10px;overflow:hidden;box-shadow:0 6px 20px rgba(11,31,75,.06);display:flex;flex-direction:column;transition:transform .35s ease,box-shadow .35s ease}
+  .card:hover{transform:translateY(-6px);box-shadow:0 16px 36px rgba(11,31,75,.16)}
+  .card.hide{display:none}
+  .card-img{position:relative;height:210px;background:var(--navy);overflow:hidden}
+  .card-img img{width:100%;height:100%;object-fit:cover;filter:grayscale(30%);transition:transform .6s ease,filter .6s ease}
+  .card:hover .card-img img{transform:scale(1.06);filter:grayscale(0%)}
+  .card-status{position:absolute;top:14px;right:14px;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:4px 9px;border-radius:3px}
+  .card-status.progress{background:var(--lime);color:var(--navy)}
+  .card-status.done{background:var(--navy);color:var(--white)}
+  .card-body{padding:24px 24px 26px;display:flex;flex-direction:column;flex:1}
+  .card-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--navy);background:var(--cream);border-left:3px solid var(--lime);padding:3px 9px;margin-bottom:12px;align-self:flex-start}
+  .card h3{font-size:20px;line-height:1.3;margin-bottom:10px}
+  .card .desc{font-size:14px;color:var(--muted);margin-bottom:18px}
+  .card-meta{margin-top:auto;border-top:1px solid var(--line);padding-top:14px;display:grid;gap:6px;font-size:13px;color:var(--muted)}
+  .card-meta div{display:flex;gap:8px;align-items:flex-start}
+  .card-meta b{color:var(--navy);font-weight:600;min-width:62px}
+  .empty{text-align:center;color:var(--muted);padding:60px 0;display:none}
+
+  /* ---------- Contact band ---------- */
+  .contact-band{background:var(--navy);color:var(--white);text-align:center;padding:90px 8%}
+  .contact-band h2{font-size:36px;margin-bottom:14px}
+  .contact-band p{color:rgba(255,255,255,.8);margin-bottom:28px}
+  .btn{display:inline-block;padding:14px 26px;border-radius:6px;font-weight:700;letter-spacing:.5px;background:var(--lime);color:var(--navy);transition:background .25s,transform .25s;cursor:pointer;border:0;font-size:15px}
+  .btn:hover{transform:translateY(-2px);background:#e4ff3a}
+
+  /* ---------- Footer ---------- */
+  footer{background:#071534;color:rgba(255,255,255,.75);padding:50px 8% 30px;font-size:14px}
+  .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;max-width:1300px;margin:0 auto 30px}
+  .foot-grid img{height:44px;margin-bottom:14px}
+  footer h4{color:var(--white);font-size:15px;margin-bottom:14px}
+  footer a{display:block;margin-bottom:8px;color:rgba(255,255,255,.75);transition:color .2s}
+  footer a:hover{color:var(--lime)}
+  .foot-bottom{text-align:center;border-top:1px solid rgba(255,255,255,.12);padding-top:20px;font-size:13px}
+
+  /* ---------- WhatsApp ---------- */
+  .whatsapp{position:fixed;left:24px;bottom:24px;z-index:120;width:56px;height:56px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,0,0,.25);transition:transform .25s}
+  .whatsapp:hover{transform:scale(1.08)}
+  .whatsapp svg{width:30px;height:30px;fill:var(--white)}
+
+  /* ---------- Information form tab and drawer ---------- */
+  .info-tab{position:fixed;right:0;top:50%;background:var(--lime);color:var(--navy);border:0;padding:18px 12px;font-weight:700;letter-spacing:2px;font-size:13px;text-transform:uppercase;cursor:pointer;writing-mode:vertical-rl;transform:translateY(-50%) rotate(180deg);z-index:98}
+  .drawer{position:fixed;top:0;right:0;height:100%;width:380px;max-width:100%;background:var(--white);box-shadow:-10px 0 30px rgba(11,31,75,.15);transform:translateX(100%);transition:transform .35s ease;z-index:200;padding:40px 32px;overflow-y:auto}
+  .drawer.open{transform:none}
+  .drawer h3{font-size:24px;margin-bottom:8px}
+  .drawer > p{color:var(--muted);font-size:14px;margin-bottom:24px}
+  .drawer label{display:block;font-size:13px;font-weight:600;margin-bottom:14px}
+  .drawer input,.drawer textarea{width:100%;margin-top:6px;padding:11px 12px;border:1px solid var(--line);border-radius:6px;font:inherit;font-size:15px}
+  .drawer textarea{min-height:110px;resize:vertical}
+  .drawer button[type=submit]{width:100%;background:var(--navy);color:var(--lime);border:0;padding:14px;font-weight:700;letter-spacing:1px;border-radius:6px;cursor:pointer}
+  .drawer .close{position:absolute;top:18px;right:22px;background:none;border:0;font-size:28px;color:var(--navy);cursor:pointer}
+  .drawer-overlay{position:fixed;inset:0;background:rgba(11,31,75,.4);opacity:0;pointer-events:none;transition:opacity .35s;z-index:150}
+  .drawer-overlay.open{opacity:1;pointer-events:auto}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:1000px){ .foot-grid{grid-template-columns:1fr} }
+  @media (max-width:700px){
+    .topbar{padding:0 20px}
+    .page-head{padding:120px 6% 60px}
+    .page-head h1{font-size:34px}
+    .projects{padding:50px 6%}
+    .filters-inner{padding:0 6%}
+  }
+  /* ---------- View details button ---------- */
+  .details-btn{display:block;text-align:center;margin-top:18px;width:100%;background:var(--navy);color:var(--lime);border:0;padding:12px 16px;font:inherit;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;border-radius:6px;cursor:pointer;transition:background .25s,color .25s}
+  .details-btn:hover{background:var(--lime);color:var(--navy)}
+
+  /* ---------- Project details popup ---------- */
+  .modal-overlay{position:fixed;inset:0;background:rgba(11,31,75,.6);opacity:0;pointer-events:none;transition:opacity .3s;z-index:300}
+  .modal-overlay.open{opacity:1;pointer-events:auto}
+  .modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-48%);width:min(680px,92%);max-height:90vh;overflow-y:auto;background:var(--white);border-radius:12px;box-shadow:0 24px 60px rgba(11,31,75,.35);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:310}
+  .modal.open{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
+  .modal-img{height:280px;overflow:hidden;background:var(--navy);border-radius:12px 12px 0 0}
+  .modal-img img{width:100%;height:100%;object-fit:cover}
+  .modal-body{padding:28px 32px 34px}
+  .modal-body h3{font-size:24px;line-height:1.3;margin:12px 0}
+  .modal-desc{color:var(--muted);font-size:15px;margin-bottom:22px}
+  .modal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;border-top:1px solid var(--line);padding-top:18px}
+  .modal-grid b{display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:4px}
+  .modal-grid span{font-size:15px;color:var(--navy);font-weight:600}
+  .modal-close{position:absolute;top:12px;right:14px;width:38px;height:38px;border-radius:50%;background:var(--white);border:0;font-size:24px;line-height:1;color:var(--navy);cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+
+</style>
+</head>
+<body>
+
+<header class="topbar" id="topbar">
+  <a class="logo" href="index.html"><img src="images/biada-logo.jpg" alt="BIADA Group"></a>
+  <nav class="nav">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="index.html#services">Services</a>
+    <a href="index.html#biadago">BIADAGO</a>
+    <a href="projects.html" class="active">Projects</a>
+    <a href="index.html#process">Process</a>
+    <a href="index.html#contact">Contact</a>
+    <a href="index.html#contact" class="cta">Get a Consultation</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Open menu"><span></span><span></span><span></span></button>
+</header>
+
+<nav class="menu" id="menu">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="index.html#services">Services</a>
+  <a href="index.html#biadago">BIADAGO</a>
+  <a href="projects.html">Projects</a>
+  <a href="index.html#process">Process</a>
+  <a href="index.html#contact">Contact</a>
+  <a href="index.html#contact">Get a Consultation</a>
+</nav>
+
+<section class="page-head">
+  <span class="eyebrow">Our Projects</span>
+  <h1>Developments We Have Built and Are Building</h1>
+  <p>Residential, infrastructure and public works delivered across Iraq and Türkiye, from structure to handover.</p>
+  <div class="count-line">
+    <div><strong>14</strong><span>Projects</span></div>
+    <div><strong id="cntProgress">3</strong><span>In progress</span></div>
+    <div><strong id="cntDone">11</strong><span>Completed</span></div>
+  </div>
+</section>
+
+<div class="filters">
+  <div class="filters-inner" id="filters">
+    <button class="filter-btn active" data-filter="all">All Projects <small id="c-all"></small></button>
+    <button class="filter-btn" data-filter="residential">Residential <small id="c-residential"></small></button>
+    <button class="filter-btn" data-filter="infrastructure">Infrastructure <small id="c-infrastructure"></small></button>
+    <button class="filter-btn" data-filter="public">Commercial &amp; Public <small id="c-public"></small></button>
+  </div>
+</div>
+
+<section class="projects">
+  <div class="proj-grid" id="projGrid"></div>
+  <p class="empty" id="empty">No projects in this category.</p>
+</section>
+
+<section class="contact-band" id="contact">
+  <h2>Ready to Build With Us?</h2>
+  <p>Tell us about your project and our team will get back to you.</p>
+  <button class="btn" id="contactOpen">Get a Consultation</button>
+</section>
+
+<footer>
+  <div class="foot-grid">
+    <div>
+      <img src="images/biada-logo.jpg" alt="BIADA Group">
+      <p>Building with Purpose. Delivering with Excellence.</p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <a href="about.html">About</a>
+      <a href="index.html#services">Services</a>
+      <a href="index.html#biadago">BIADAGO</a>
+      <a href="projects.html">Projects</a>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <a href="tel:+902166066490">+90 216 606 6490</a>
+      <a href="mailto:info@biadagroup.com">info@biadagroup.com</a>
+    </div>
+  </div>
+  <div class="foot-bottom">&copy; BIADA Group. All rights reserved.</div>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/902166066490" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+</a>
+
+<button class="info-tab" id="infoTab">Information Form</button>
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<aside class="drawer" id="drawer">
+  <button class="close" id="drawerClose" aria-label="Close form">&times;</button>
+  <h3>Information Form</h3>
+  <p>Tell us about your project and we will get back to you.</p>
+  <form action="#" method="post">
+    <label>Full name<input type="text" name="name" required></label>
+    <label>Email<input type="email" name="email" required></label>
+    <label>Phone<input type="tel" name="phone"></label>
+    <label>Project details<textarea name="message"></textarea></label>
+    <button type="submit">Send</button>
+  </form>
+</aside>
+
+<div class="modal-overlay" id="modalOverlay"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <button class="modal-close" id="modalClose" aria-label="Close details">&times;</button>
+  <div class="modal-img"><img id="mImg" src="" alt=""></div>
+  <div class="modal-body">
+    <span class="card-tag" id="mTag"></span>
+    <h3 id="mTitle"></h3>
+    <p class="modal-desc" id="mDesc"></p>
+    <div class="modal-grid">
+      <div><b>Status</b><span id="mStatus"></span></div>
+      <div><b>Location</b><span id="mLocation"></span></div>
+      <div><b>Client</b><span id="mClient"></span></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ---------- Project data (edit here) ----------
+  // cat: residential | infrastructure | public
+  const projects = [
+    { img:"images/project-01.jpg", cat:"residential", tag:"Residential", title:"Al-Fakhir Residential Towers",
+      desc:"Three residential towers of 57, 53 and 47 floors rising from a shared 7-level podium. BIADA is executing the reinforced-concrete structural works, and the raft foundations of Towers X and Y are complete.",
+      location:"Baghdad, Iraq", client:"MRS Company", status:"progress" },
+    { img:"images/project-02.jpg", cat:"residential", tag:"Residential", title:"Qaiwan Heights — Zone C",
+      desc:"Reinforced-concrete structure of blocks C1 to C5, with tunnel formwork in C1 and conventional formwork in C2 to C5. Finishing is complete in C1 and ongoing in block C2 (198 apartments), while structural works continue on the remaining blocks.",
+      location:"Sulaymaniyah, Iraq", client:"—", status:"progress" },
+    { img:"images/project-03.jpg", cat:"residential", tag:"Residential", title:"Millennium Towers Residential Complex",
+      desc:"Reinforced-concrete structure of three 21-storey residential towers using tunnel formwork. Two towers are complete and the third is in progress.",
+      location:"Baghdad, Iraq", client:"Ramlah Company", status:"progress" },
+    { img:"images/project-04.jpg", cat:"residential", tag:"Residential", title:"Al Rawan Residential Complex",
+      desc:"One of the turnkey residential projects in Baghdad. BIADA delivered the complete finishing works of all eight residential blocks.",
+      location:"Baghdad, Iraq", client:"Al Rawan Company", status:"done" },
+    { img:"images/project-05.jpg", cat:"residential", tag:"Residential", title:"Qaiwan Heights — Zone B",
+      desc:"Reinforced-concrete structure of fifteen 15-storey residential blocks, completed with tunnel formwork. BIADA also completed the interior finishing of four blocks (106 apartments each), from preparation to formal handover.",
+      location:"Sulaymaniyah, Iraq", client:"—", status:"done" },
+    { img:"images/project-06.jpg", cat:"public", tag:"Commercial", title:"Bazian 42-Room Hotel",
+      desc:"Delivered the entire 42-room hotel from A to Z: reinforced-concrete structure, MEP installations, interior fit-out, finishing works and landscaping, with every trade managed under one roof. Handed over turnkey and ready for operation.",
+      location:"Bazian, Sulaymaniyah, Iraq", client:"—", status:"done" },
+    { img:"images/project-07.jpg", cat:"residential", tag:"Residential", title:"Abasly Towers Residential Complex",
+      desc:"A residential complex of nine 22-storey towers with 1,400 apartments. BIADA delivered the finishing works in three towers and the mechanical installation works in seven towers.",
+      location:"Baghdad, Iraq", client:"Abasly Company", status:"done" },
+    { img:"images/project-08.jpg", cat:"infrastructure", tag:"Infrastructure", title:"Bazian Power Plant — Drainage Channel",
+      desc:"Off-site reinforced-concrete drainage channel serving the Bazian power plant, delivered with effective site coordination, logistics planning and efficient execution.",
+      location:"Bazian, Sulaymaniyah, Iraq", client:"Taurus Company", status:"done" },
+    { img:"images/project-09.jpg", cat:"infrastructure", tag:"Infrastructure", title:"Railway Ballast Retaining Wall and Tunnel Works",
+      desc:"50 km of ballast retaining wall and two railway tunnels of 220 m and 180 m, built in compliance with national railway standards.",
+      location:"Van, Türkiye", client:"TCDD (Turkish State Railways)", status:"done" },
+    { img:"images/project-10.jpg", cat:"public", tag:"Public", title:"Mosque Construction",
+      desc:"Construction of a mosque and its associated retail units, completed in line with architectural standards.",
+      location:"Ünye, Ordu, Türkiye", client:"Presidency of Religious Affairs", status:"done" },
+    { img:"images/project-11.jpg", cat:"public", tag:"Public", title:"School Project — Mechanical Works",
+      desc:"All mechanical installation works for a school, completed in accordance with project specifications and applicable technical standards.",
+      location:"Afyon, Türkiye", client:"—", status:"done" },
+    { img:"images/project-12.jpg", cat:"infrastructure", tag:"Infrastructure", title:"İzmir Erkoz Bridge",
+      desc:"Bridge construction and civil structures on the national highway network, using advanced engineering and reinforced-concrete workmanship to improve transport connectivity.",
+      location:"İzmir, Türkiye", client:"Joint venture", status:"done" },
+    { img:"images/project-13.jpg", cat:"residential", tag:"Residential", title:"TOKİ Tunnel Formwork Project",
+      desc:"Tunnel formwork works for a Housing Development Administration (TOKİ) project, carried out in line with project specifications and quality standards.",
+      location:"Van, Türkiye", client:"Joint venture", status:"done" },
+    { img:"images/project-14.jpg", cat:"infrastructure", tag:"Infrastructure", title:"DSİ Water Channel",
+      desc:"Water channel and hydraulic infrastructure works for the State Hydraulic Works (DSİ), executed in accordance with technical specifications.",
+      location:"Van, Türkiye", client:"Joint venture", status:"done" }
+  ];
+
+    // ---------- Render cards ----------
+  const grid = document.getElementById('projGrid');
+  const statusText = { progress:'In Progress', done:'Completed' };
+  grid.innerHTML = projects.map((p, i) => `
+    <article class="card reveal" data-cat="${p.cat}">
+      <div class="card-img">
+        <img src="${p.img}" alt="${p.title}" loading="lazy">
+        <span class="card-status ${p.status}">${statusText[p.status]}</span>
+      </div>
+      <div class="card-body">
+        <span class="card-tag">${p.tag}</span>
+        <h3>${p.title}</h3>
+        <p class="desc">${p.desc}</p>
+        <div class="card-meta">
+          <div><b>Location</b><span>${p.location}</span></div>
+          ${p.client !== '—' ? `<div><b>Client</b><span>${p.client}</span></div>` : ''}
+        </div>
+        <a class="details-btn" href="project.details.html?id=${i + 1}">View details</a>
+      </div>
+    </article>`).join('');
+
+  // ---------- Project details popup ---------- */
+  const modal = document.getElementById('modal');
+  const modalOverlay = document.getElementById('modalOverlay');
+  const openModal = (i) => {
+    const p = projects[i];
+    document.getElementById('mImg').src = p.img;
+    document.getElementById('mImg').alt = p.title;
+    document.getElementById('mTag').textContent = p.tag;
+    document.getElementById('mTitle').textContent = p.title;
+    document.getElementById('mDesc').textContent = p.desc;
+    document.getElementById('mStatus').textContent = statusText[p.status];
+    document.getElementById('mLocation').textContent = p.location;
+    document.getElementById('mClient').textContent = p.client !== '—' ? p.client : 'Not specified';
+    modal.classList.add('open');
+    modalOverlay.classList.add('open');
+  };
+  const closeModal = () => {
+    modal.classList.remove('open');
+    modalOverlay.classList.remove('open');
+  };
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  modalOverlay.addEventListener('click', closeModal);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+  // ---------- Counts ----------
+  const count = (cat) => cat === 'all' ? projects.length : projects.filter(p => p.cat === cat).length;
+  ['all','residential','infrastructure','public'].forEach(c => {
+    document.getElementById('c-' + c).textContent = '(' + count(c) + ')';
+  });
+  document.getElementById('cntProgress').textContent = projects.filter(p => p.status === 'progress').length;
+  document.getElementById('cntDone').textContent = projects.filter(p => p.status === 'done').length;
+
+  // ---------- Filters ----------
+  const cards = document.querySelectorAll('.card');
+  const empty = document.getElementById('empty');
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      let shown = 0;
+      cards.forEach(c => {
+        const match = f === 'all' || c.dataset.cat === f;
+        c.classList.toggle('hide', !match);
+        if (match) shown++;
+      });
+      empty.style.display = shown ? 'none' : 'block';
+    });
+  });
+
+  // ---------- Header, menu, reveal, drawer ----------
+  const topbar = document.getElementById('topbar');
+  const burger = document.getElementById('burger');
+  const menu = document.getElementById('menu');
+  burger.addEventListener('click', () => menu.classList.toggle('open'));
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  const drawer = document.getElementById('drawer');
+  const overlay = document.getElementById('drawerOverlay');
+  const openDrawer = (e) => { if (e) e.preventDefault(); drawer.classList.add('open'); overlay.classList.add('open'); };
+  const closeDrawer = () => { drawer.classList.remove('open'); overlay.classList.remove('open'); };
+  document.getElementById('infoTab').addEventListener('click', openDrawer);
+  document.getElementById('contactOpen').addEventListener('click', openDrawer);
+  document.getElementById('drawerClose').addEventListener('click', closeDrawer);
+  overlay.addEventListener('click', closeDrawer);
+</script>
+</body>
+</html>

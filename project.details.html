@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Details | BIADA Group</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#0B1F4B;--lime:#D7F113;--cream:#F6F5F1;--white:#FFFFFF;--ink:#1f2535;--muted:#6b7385;--line:#dcdfe6;--dark:#071534}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Inter",Arial,sans-serif;color:var(--ink);background:var(--cream);line-height:1.65;overflow-x:hidden}
+  a{text-decoration:none;color:inherit}
+  img{display:block;max-width:100%}
+  .serif{font-family:"Playfair Display",Georgia,serif}
+
+  /* ---------- Header ---------- */
+  .topbar{position:fixed;top:0;left:0;right:0;z-index:100;height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;background:var(--white);box-shadow:0 1px 0 rgba(11,31,75,.08)}
+  .topbar .logo img{height:44px;width:auto}
+  .nav{display:flex;align-items:center;gap:26px}
+  .nav a{font-size:13px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--navy);padding:6px 2px;border-bottom:2px solid transparent;transition:border-color .2s}
+  .nav a:hover{border-bottom-color:var(--lime)}
+  .nav a.active{background:var(--lime);padding:6px 8px}
+  .nav a.cta{border:1px solid var(--navy);padding:9px 14px;background:var(--navy);color:var(--lime)}
+  .burger{width:44px;height:44px;background:none;border:0;cursor:pointer;display:none;flex-direction:column;justify-content:center;gap:7px}
+  .burger span{display:block;height:2px;background:var(--navy);width:100%}
+  .burger span:nth-child(2){width:70%}
+  .menu{position:fixed;inset:76px 0 0 0;background:var(--navy);color:var(--white);transform:translateX(100%);transition:transform .35s ease;padding:40px;z-index:99;overflow-y:auto}
+  .menu.open{transform:none}
+  .menu a{display:block;font-size:22px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+  @media (max-width:1100px){.nav{display:none}.burger{display:flex}}
+
+  /* ---------- Video hero ---------- */
+  .hero{position:relative;margin-top:76px;height:600px;background:var(--dark);overflow:hidden;color:var(--white)}
+  .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,21,52,.35) 0%,rgba(7,21,52,.55) 45%,rgba(7,21,52,.95) 100%)}
+  .hero-inner{position:absolute;left:0;right:0;bottom:0;z-index:2;max-width:1240px;margin:0 auto;padding:0 8% 56px}
+  .crumbs{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:18px}
+  .crumbs a:hover{color:var(--lime)}
+  .tag{display:inline-block;border:1px solid var(--lime);color:var(--lime);font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:5px 12px;margin-bottom:16px}
+  .hero h1{font-family:"Playfair Display",Georgia,serif;font-size:56px;line-height:1.1;max-width:900px;margin-bottom:18px}
+  .pill{display:inline-block;padding:5px 12px;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
+  .pill.ongoing{background:#dbe9ff;color:var(--navy)}
+  .pill.completed{background:var(--lime);color:var(--navy)}
+  .video-tag{position:absolute;top:24px;right:8%;z-index:2;font-size:11px;letter-spacing:2px;text-transform:uppercase;background:rgba(7,21,52,.7);padding:6px 12px;border-left:3px solid var(--lime)}
+
+  /* ---------- Layout ---------- */
+  .layout{max-width:1240px;margin:0 auto;padding:60px 8% 30px;display:grid;grid-template-columns:1fr 360px;gap:60px;align-items:start}
+  .lead{font-size:20px;color:var(--muted);border-left:3px solid var(--lime);padding:4px 0 4px 22px;margin-bottom:8px}
+  .h2{font-family:"Playfair Display",Georgia,serif;font-size:30px;margin:48px 0 16px;line-height:1.2}
+  .main p{font-size:16px;color:#3c4456;margin-bottom:14px}
+  .scope{list-style:none}
+  .scope li{position:relative;padding:12px 0 12px 26px;border-bottom:1px solid var(--line);font-size:16px}
+  .scope li::before{content:"";position:absolute;left:0;top:22px;width:9px;height:9px;background:var(--lime);border:1px solid var(--navy)}
+
+  /* Key figures */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-top:8px}
+  .stat{background:var(--white);border:1px solid var(--line);padding:20px;border-top:3px solid var(--lime)}
+  .stat strong{display:block;font-family:"Playfair Display",Georgia,serif;font-size:36px;line-height:1.1;color:var(--navy)}
+  .stat span{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+
+  /* Tables */
+  .tbl-wrap{overflow-x:auto;background:var(--white);border:1px solid var(--line)}
+  .tbl{width:100%;border-collapse:collapse;font-size:14px}
+  .tbl th{text-align:left;padding:13px 16px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);border-bottom:2px solid var(--navy)}
+  .tbl td{padding:13px 16px;border-bottom:1px solid var(--line)}
+  .tbl tr:last-child td{font-weight:700;color:var(--navy)}
+  .note{font-size:14px;color:var(--muted);margin-top:12px}
+
+  /* Gallery */
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .gallery div{height:200px;background:var(--navy);overflow:hidden}
+  .gallery img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .gallery div:hover img{transform:scale(1.05)}
+
+  /* Sidebar */
+  .side{position:sticky;top:100px}
+  .box{background:var(--white);border:1px solid var(--line);box-shadow:0 12px 30px rgba(11,31,75,.08)}
+  .box-head{background:var(--navy);color:var(--white);padding:20px 24px;font-family:"Playfair Display",Georgia,serif;font-size:16px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+  .row{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:16px 24px;border-top:1px solid var(--line);font-size:14px;align-items:start}
+  .row b{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);padding-top:3px;font-weight:600}
+  .box-actions{background:var(--cream);padding:24px;display:grid;gap:12px;border-top:1px solid var(--line)}
+  .btn{display:block;text-align:center;padding:14px;font:inherit;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;font-size:13px;cursor:pointer;border:1px solid var(--navy);transition:background .25s,color .25s}
+  .btn-outline{background:var(--white);color:var(--navy)}
+  .btn-outline:hover{background:var(--navy);color:var(--lime)}
+  .btn-solid{background:var(--lime);color:var(--navy);border-color:var(--lime)}
+  .btn-solid:hover{background:#e4ff3a}
+
+  /* Pager */
+  .pager{max-width:1240px;margin:0 auto;padding:30px 8% 70px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .pager a{font-weight:700;font-size:13px;letter-spacing:1px;text-transform:uppercase;padding:12px 18px;border:1px solid var(--navy);transition:background .25s,color .25s}
+  .pager a:hover{background:var(--navy);color:var(--lime)}
+  .notfound{max-width:700px;margin:200px auto;text-align:center;padding:0 6%}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--dark);color:rgba(255,255,255,.75);padding:50px 8% 30px;font-size:14px}
+  .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;max-width:1300px;margin:0 auto 30px}
+  .foot-grid img{height:44px;margin-bottom:14px}
+  footer h4{color:var(--white);font-size:15px;margin-bottom:14px}
+  footer a{display:block;margin-bottom:8px;transition:color .2s}
+  footer a:hover{color:var(--lime)}
+  .foot-bottom{text-align:center;border-top:1px solid rgba(255,255,255,.12);padding-top:20px;font-size:13px}
+
+  /* ---------- WhatsApp ---------- */
+  .whatsapp{position:fixed;left:24px;bottom:24px;z-index:120;width:56px;height:56px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+  .whatsapp svg{width:30px;height:30px;fill:var(--white)}
+
+  /* ---------- Information form ---------- */
+  .info-tab{position:fixed;right:0;top:50%;background:var(--lime);color:var(--navy);border:0;padding:18px 12px;font-weight:700;letter-spacing:2px;font-size:13px;text-transform:uppercase;cursor:pointer;writing-mode:vertical-rl;transform:translateY(-50%) rotate(180deg);z-index:98}
+  .drawer{position:fixed;top:0;right:0;height:100%;width:380px;max-width:100%;background:var(--white);box-shadow:-10px 0 30px rgba(11,31,75,.15);transform:translateX(100%);transition:transform .35s ease;z-index:200;padding:40px 32px;overflow-y:auto}
+  .drawer.open{transform:none}
+  .drawer h3{font-family:"Playfair Display",Georgia,serif;font-size:24px;margin-bottom:8px}
+  .drawer > p{color:var(--muted);font-size:14px;margin-bottom:24px}
+  .drawer label{display:block;font-size:13px;font-weight:600;margin-bottom:14px}
+  .drawer input,.drawer textarea{width:100%;margin-top:6px;padding:11px 12px;border:1px solid var(--line);font:inherit;font-size:15px}
+  .drawer textarea{min-height:110px;resize:vertical}
+  .drawer button[type=submit]{width:100%;background:var(--navy);color:var(--lime);border:0;padding:14px;font-weight:700;letter-spacing:1px;cursor:pointer}
+  .drawer .close{position:absolute;top:18px;right:22px;background:none;border:0;font-size:28px;color:var(--navy);cursor:pointer}
+  .drawer-overlay{position:fixed;inset:0;background:rgba(11,31,75,.4);opacity:0;pointer-events:none;transition:opacity .35s;z-index:150}
+  .drawer-overlay.open{opacity:1;pointer-events:auto}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:1000px){
+    .layout{grid-template-columns:1fr;gap:20px}
+    .side{position:static}
+    .foot-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:700px){
+    .topbar{padding:0 20px}
+    .hero{height:520px}
+    .hero h1{font-size:34px}
+    .hero-inner{padding:0 6% 40px}
+    .video-tag{right:6%}
+    .layout{padding:40px 6% 20px}
+    .gallery{grid-template-columns:1fr 1fr}
+    .gallery div:first-child{grid-column:1/-1;height:240px}
+    .pager{padding:24px 6% 50px}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="logo" href="index.html"><img src="images/biada-logo.jpg" alt="BIADA Group"></a>
+  <nav class="nav">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="index.html#services">Services</a>
+    <a href="index.html#biadago">BIADAGO</a>
+    <a href="projects.html" class="active">Projects</a>
+    <a href="index.html#process">Process</a>
+    <a href="index.html#contact">Contact</a>
+    <a href="index.html#contact" class="cta">Get a Consultation</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Open menu"><span></span><span></span><span></span></button>
+</header>
+
+<nav class="menu" id="menu">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="index.html#services">Services</a>
+  <a href="index.html#biadago">BIADAGO</a>
+  <a href="projects.html">Projects</a>
+  <a href="index.html#process">Process</a>
+  <a href="index.html#contact">Contact</a>
+  <a href="index.html#contact">Get a Consultation</a>
+</nav>
+
+<main id="app"></main>
+
+<footer>
+  <div class="foot-grid">
+    <div>
+      <img src="images/biada-logo.jpg" alt="BIADA Group">
+      <p>Building with Purpose. Delivering with Excellence.</p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <a href="about.html">About</a>
+      <a href="index.html#services">Services</a>
+      <a href="index.html#biadago">BIADAGO</a>
+      <a href="projects.html">Projects</a>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <a href="tel:+902166066490">+90 216 606 6490</a>
+      <a href="mailto:info@biadagroup.com">info@biadagroup.com</a>
+    </div>
+  </div>
+  <div class="foot-bottom">&copy; BIADA Group. All rights reserved.</div>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/902166066490" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+</a>
+
+<button class="info-tab" id="infoTab">Information Form</button>
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<aside class="drawer" id="drawer">
+  <button class="close" id="drawerClose" aria-label="Close form">&times;</button>
+  <h3>Information Form</h3>
+  <p>Tell us about your project and we will get back to you.</p>
+  <form action="#" method="post">
+    <label>Full name<input type="text" name="name" required></label>
+    <label>Email<input type="email" name="email" required></label>
+    <label>Phone<input type="tel" name="phone"></label>
+    <label>Project details<textarea name="message"></textarea></label>
+    <button type="submit">Send</button>
+  </form>
+</aside>
+
+<script>
+  // =====================================================
+  // PROJECT DATA  (id = number used in projects.html links)
+  // =====================================================
+  const projects = [
+    { id:1, title:"Al-Fakhir Residential Towers", tag:"Residential", cat:"Residential", status:"ongoing",
+      location:"Qadisiyah, Baghdad, Iraq", client:"MRS Company", video:"videos/project-01.mp4", img:"images/project-01.jpg",
+      lead:"Three residential towers of 57, 53 and 47 floors rising from a shared 7-level podium in Baghdad.",
+      overview:[
+        "Al-Fakhir comprises three residential towers of 57, 53 and 47 floors with 807 apartments in total. BIADA is executing the reinforced-concrete structural works for MRS Company.",
+        "The towers rise from a shared 7-level podium including two basements, and the raft foundations of Towers X and Y have been completed. The total construction area is 208,388 m²."
+      ],
+      stats:[["3","Residential towers"],["807","Apartments"],["57","Floors (max.)"]],
+      table:{ title:"Tower Breakdown", head:["Tower","Total floors","Above podium","Apartments"],
+        rows:[["Tower X","57 floors","50 floors","299 apts"],["Tower Y","53 floors","44 floors","275 apts"],["Tower Z","47 floors","40 floors","233 apts"],["Total","—","—","807 apts"]],
+        note:"The three towers rise from a shared 7-level podium (2 basements, ground, podium and first floor) and separate from the second floor upward. Total construction area: 208,388 m²." },
+      scope:["Reinforced-concrete structural works for all three towers","Shared 7-level podium including 2 basements","Raft foundations of Towers X and Y completed","Tower heights: X (57 floors), Y (53 floors), Z (47 floors)"],
+      details:[["Client","MRS Company"],["Scope","RC structural works"],["Construction start","September 2026"],["Planned completion","February 2029"],["Total area","208,388 m²"]]
+    },
+    { id:2, title:"Qaiwan Heights — Zone C", tag:"Residential", cat:"Residential", status:"ongoing",
+      location:"Sulaymaniyah, Iraq", client:"Qaiwan Group", video:"videos/project-02.mp4", img:"images/project-02.jpg",
+      lead:"Structure of blocks C1 to C5 is complete, with finishing in progress and structure continuing on C8 to C10.",
+      overview:[
+        "In Zone C of Qaiwan Heights, BIADA has completed the reinforced-concrete structure of blocks C1 to C5 using tunnel formwork in C1 and conventional formwork in C2 to C5.",
+        "Finishing is complete in block C1 and ongoing in block C2 (198 apartments). Structural works continue on the 27-storey blocks C8, C9 and C10."
+      ],
+      stats:[["5","Blocks structure completed"],["3","Blocks structure ongoing"],["1","Blocks finishing ongoing"]],
+      table:{ title:"Block Status", head:["Status","Blocks"],
+        rows:[["Structure completed","C1 (27 fl.) · C2 (15 fl.) · C3 (15 fl.) · C4 (27 fl.) · C5 (25 fl.)"],["Finishing completed","C1"],["Finishing ongoing","C2"],["Structure ongoing","C8 · C9 · C10"]],
+        note:"Grey blocks on the site plan are outside BIADA's scope." },
+      scope:["Reinforced-concrete structure of blocks C1 to C5","Tunnel formwork in C1, conventional formwork in C2 to C5","Finishing: C1 complete, C2 ongoing (198 apartments)","Structure of C8, C9 and C10 ongoing"],
+      details:[["Client","Qaiwan Group"],["Scope","RC structure and finishing"],["Structure completed","C1–C5"],["Finishing completed","C1"]]
+    },
+    { id:3, title:"Millennium Towers Residential Complex", tag:"Residential", cat:"Residential", status:"ongoing",
+      location:"Baghdad, Iraq", client:"Ramlah Company", video:"videos/project-03.mp4", img:"images/project-03.jpg",
+      lead:"Three 21-storey residential towers built with tunnel formwork. Two towers are complete and the third is in progress.",
+      overview:[
+        "For Ramlah Company, BIADA is executing the reinforced-concrete structure of three 21-storey residential towers at Millennium Towers using tunnel formwork.",
+        "Two towers are complete and the third is in progress."
+      ],
+      stats:[["3","Residential towers"],["21","Floors per tower"],["2","Towers completed"]],
+      scope:["Reinforced-concrete structure of three towers","Tunnel formwork system","Two towers completed","Third tower in progress"],
+      details:[["Client","Ramlah Company"],["Scope","RC structure"],["Construction start","January 2025"],["Planned completion","February 2027"]]
+    },
+    { id:4, title:"Al Rawan Residential Complex", tag:"Residential", cat:"Residential", status:"completed",
+      location:"Baghdad, Iraq", client:"Al Rawan Company", video:"videos/project-04.mp4", img:"images/project-04.jpg",
+      lead:"A turnkey residential complex in Baghdad, with complete finishing works for all eight residential blocks.",
+      overview:[
+        "Al Rawan Residential Complex is one of BIADA's turnkey residential projects in Baghdad. For Al Rawan Company, BIADA delivered the complete finishing works of all eight residential blocks.",
+        "The scope included apartment interiors, kitchens, wet areas, façades and marble finishes in common areas. Managing all finishing trades under one team kept coordination and quality consistent, and the project was handed over on a turnkey basis in 2025."
+      ],
+      stats:[["8","Residential blocks"],["A–Z","Turnkey"],["100%","Finishing works"]],
+      scope:["Apartment interiors and kitchens","Wet areas and façades","Marble finishes in common areas","All finishing trades managed by one team"],
+      details:[["Client","Al Rawan Company"],["Scope","Finishing works, 8 blocks"],["Period","2022 – 2025"],["Location","Baghdad, Iraq"]]
+    },
+    { id:5, title:"Qaiwan Heights — Zone B", tag:"Residential", cat:"Residential", status:"completed",
+      location:"Sulaymaniyah, Iraq", client:"Qaiwan Group", video:"videos/project-05.mp4", img:"images/project-05.jpg",
+      lead:"Fifteen 15-storey residential blocks built with tunnel formwork, with interior finishing completed in four blocks.",
+      overview:[
+        "In Zone B, the reinforced-concrete structure of fifteen 15-storey residential blocks was completed with tunnel formwork.",
+        "BIADA also completed the interior finishing of blocks B14, B15, B16 and B24, with 106 apartments in each block, from preparation through to formal handover."
+      ],
+      stats:[["15","Blocks structure completed"],["15","Floors per block"],["4","Blocks finishing completed"]],
+      table:{ title:"Block Status", head:["Status","Blocks"],
+        rows:[["Structure completed","B07 · B08 · B14 · B15 · B16 · B23 · B24 · B25 · B27 · B28 · B29 · B30 · B31 · B32 · B33"],["Finishing completed","B14 · B15 · B16 · B24"]],
+        note:"Finishing works are complete in blocks B14, B15, B16 and B24, shown in green on the site plan." },
+      scope:["Reinforced-concrete structure of 15 blocks","Tunnel formwork","Interior finishing of four blocks","106 apartments per block"],
+      details:[["Client","Qaiwan Group"],["Structure","15 blocks, tunnel formwork"],["Finishing completed","B14, B15, B16, B24"],["Apartments","106 per block"]]
+    },
+    { id:6, title:"Bazian 42-Room Hotel", tag:"Commercial", cat:"Commercial & Public", status:"completed",
+      location:"Bazian, Sulaymaniyah, Iraq", client:"Taurus Company", video:"videos/project-06.mp4", img:"images/project-06.jpg",
+      lead:"A 42-room hotel delivered turnkey, from structure and MEP to interior fit-out and landscaping.",
+      overview:[
+        "BIADA delivered the entire 42-room hotel in Bazian from A to Z, covering the reinforced-concrete structure, MEP installations, interior fit-out, finishing works and landscaping.",
+        "Every trade was managed under one roof. The hotel was handed over to the client turnkey and ready for operation."
+      ],
+      stats:[["42","Rooms"],["A–Z","Turnkey"],["100%","Structure + finishing"]],
+      scope:["Reinforced-concrete structure","MEP installations","Interior fit-out and finishing works","Landscaping"],
+      details:[["Client","Taurus Company"],["Scope","Turnkey hotel construction"],["Works","Structure, MEP, interiors, finishing"],["Location","Bazian, Sulaymaniyah"]]
+    },
+    { id:7, title:"Abasly Towers Residential Complex", tag:"Residential", cat:"Residential", status:"completed",
+      location:"Baghdad, Iraq", client:"Abasly Company", video:"videos/project-07.mp4", img:"images/project-07.jpg",
+      lead:"Nine 22-storey towers with 1,400 apartments in Baghdad. Finishing works in three towers and mechanical works in seven.",
+      overview:[
+        "Abasly Towers is a residential complex of nine 22-storey towers with 1,400 apartments in Baghdad, built for Abasly Company.",
+        "BIADA delivered the finishing works in three towers and the mechanical installation works in seven towers."
+      ],
+      stats:[["9","Towers (22 floors)"],["3","Towers with finishing"],["7","Towers with mechanical works"]],
+      scope:["Finishing works in three towers","Mechanical installation works in seven towers","1,400 apartments across nine towers"],
+      details:[["Client","Abasly Company"],["Period","2024 – 2026"],["Location","Baghdad, Iraq"],["Status","Completed"]]
+    },
+    { id:8, title:"Bazian Power Plant — Drainage Channel Works", tag:"Infrastructure", cat:"Infrastructure", status:"completed",
+      location:"Bazian, Sulaymaniyah, Iraq", client:"Taurus Company", video:"videos/project-08.mp4", img:"images/project-08.jpg",
+      lead:"An off-site reinforced-concrete drainage channel serving the Bazian Power Plant, completed in 2025.",
+      overview:[
+        "BIADA Group built an off-site reinforced-concrete drainage channel serving the Bazian Power Plant for Taurus Company.",
+        "The project reflects effective site coordination, logistics planning and efficient execution."
+      ],
+      stats:[["RC","Reinforced-concrete channel"],["2025","Year of completion"]],
+      scope:["Off-site reinforced-concrete drainage channel","Site coordination and logistics planning","Efficient execution"],
+      details:[["Client","Taurus Company"],["Scope","Off-site drainage channel"],["Completed","2025"],["Location","Bazian, Sulaymaniyah"]]
+    },
+    { id:9, title:"Railway Ballast Retaining Wall and Tunnel Works", tag:"Infrastructure", cat:"Infrastructure", status:"completed",
+      location:"Van, Türkiye", client:"TCDD (Turkish State Railways)", video:"videos/project-09.mp4", img:"images/project-09.jpg",
+      lead:"50 km of ballast retaining wall and two railway tunnels of 220 m and 180 m, built for the Turkish State Railways.",
+      overview:[
+        "Under a contract with the Turkish State Railways (TCDD), BIADA completed 50 km of ballast retaining wall and two railway tunnels in Van.",
+        "The tunnels measure 220 m and 180 m, and the works were built in compliance with national railway standards."
+      ],
+      stats:[["50","km ballast retaining wall"],["2","Railway tunnels"]],
+      scope:["50 km of ballast retaining wall","Railway tunnel of 220 m","Railway tunnel of 180 m","Compliance with national railway standards"],
+      details:[["Client","TCDD"],["Scope","Railway infrastructure"],["Location","Van, Türkiye"],["Status","Completed"]]
+    },
+    { id:10, title:"Mosque Construction", tag:"Public", cat:"Commercial & Public", status:"completed",
+      location:"Ünye, Ordu, Türkiye", client:"Presidency of Religious Affairs", video:"videos/project-10.mp4", img:"images/project-10.jpg",
+      lead:"A mosque and its associated retail units in Ünye, built for the Presidency of Religious Affairs.",
+      overview:[
+        "BIADA constructed a mosque and its associated retail units in Ünye for the Presidency of Religious Affairs.",
+        "The project was completed in line with architectural standards."
+      ],
+      stats:[],
+      scope:["Mosque construction","Associated retail units","Completion in line with architectural standards"],
+      details:[["Client","Presidency of Religious Affairs"],["Scope","Mosque and retail units"],["Location","Ünye, Ordu, Türkiye"],["Status","Completed"]]
+    },
+    { id:11, title:"School Project — Mechanical Works", tag:"Public", cat:"Commercial & Public", status:"completed",
+      location:"Afyon, Türkiye", client:"Not specified", video:"videos/project-11.mp4", img:"images/project-11.jpg",
+      lead:"All mechanical installation works for a school project in Afyon, completed to project specifications.",
+      overview:[
+        "BIADA Group completed all mechanical installation works for a school project in Afyon.",
+        "The works were carried out in accordance with project specifications and applicable technical standards."
+      ],
+      stats:[],
+      scope:["Mechanical installation works","Compliance with project specifications","Compliance with applicable technical standards"],
+      details:[["Scope","Mechanical installations"],["Location","Afyon, Türkiye"],["Status","Completed"],["Client","Not specified"]]
+    },
+    { id:12, title:"İzmir Erkoz Bridge", tag:"Infrastructure", cat:"Infrastructure", status:"completed",
+      location:"İzmir, Türkiye", client:"Joint venture", video:"videos/project-12.mp4", img:"images/project-12.jpg",
+      lead:"Bridge construction and civil structures on the national highway network, delivered as a joint venture.",
+      overview:[
+        "The İzmir Erkoz Bridge project covers bridge construction and civil structures on the national highway network.",
+        "It required advanced engineering and reinforced-concrete workmanship and is intended to improve transport connectivity."
+      ],
+      stats:[],
+      scope:["Bridge construction","Civil structures on the national highway network","Reinforced-concrete workmanship"],
+      details:[["Type","Joint venture"],["Scope","Bridge and civil structures"],["Location","İzmir, Türkiye"],["Status","Completed"]]
+    },
+    { id:13, title:"TOKİ Tunnel Formwork Project", tag:"Residential", cat:"Residential", status:"completed",
+      location:"Van, Türkiye", client:"TOKİ", video:"videos/project-13.mp4", img:"images/project-13.jpg",
+      lead:"Tunnel formwork works for a TOKİ housing project in Van, delivered as a joint venture.",
+      overview:[
+        "BIADA carried out tunnel formwork works for a Housing Development Administration (TOKİ) project in Van.",
+        "The works were executed in line with project specifications and quality standards."
+      ],
+      stats:[],
+      scope:["Tunnel formwork works","Execution to project specifications","Quality standards applied throughout"],
+      details:[["Client","TOKİ"],["Type","Joint venture"],["Scope","Tunnel formwork"],["Location","Van, Türkiye"]]
+    },
+    { id:14, title:"DSİ Water Channel", tag:"Infrastructure", cat:"Infrastructure", status:"completed",
+      location:"Van, Türkiye", client:"DSİ (State Hydraulic Works)", video:"videos/project-14.mp4", img:"images/project-14.jpg",
+      lead:"Water channel and hydraulic infrastructure works in Van for the State Hydraulic Works (DSİ), delivered as a joint venture.",
+      overview:[
+        "BIADA carried out water channel and hydraulic infrastructure works for the State Hydraulic Works (DSİ) in Van.",
+        "The works were executed in accordance with technical specifications."
+      ],
+      stats:[],
+      scope:["Water channel construction","Hydraulic infrastructure works","Execution to technical specifications"],
+      details:[["Client","DSİ"],["Type","Joint venture"],["Scope","Water channel and hydraulic works"],["Location","Van, Türkiye"]]
+    }
+  ];
+
+  // =====================================================
+  // BUILD THE PAGE
+  // =====================================================
+  const id = parseInt(new URLSearchParams(window.location.search).get('id'), 10);
+  const idx = projects.findIndex(x => x.id === id);
+  const app = document.getElementById('app');
+
+  if (idx === -1) {
+    app.innerHTML = `<div class="notfound"><h1 class="serif">Project not found</h1><p style="margin:16px 0 24px">This project does not exist.</p><a class="btn btn-outline" href="projects.html">Back to Portfolio</a></div>`;
+  } else {
+    const p = projects[idx];
+    const prev = projects[(idx - 1 + projects.length) % projects.length];
+    const next = projects[(idx + 1) % projects.length];
+    const pad = String(p.id).padStart(2, '0');
+    const gallery = [`images/project-${pad}-2.jpg`, `images/project-${pad}-3.jpg`, `images/project-${pad}-4.jpg`];
+    const statusLabel = p.status === 'ongoing' ? 'Ongoing' : 'Completed';
+    document.title = p.title + ' | BIADA Group';
+
+    const statsHTML = p.stats.length
+      ? `<h2 class="h2">Key Figures</h2>
+         <div class="stats">${p.stats.map(([n, l]) => `<div class="stat"><strong>${n}</strong><span>${l}</span></div>`).join('')}</div>` : '';
+
+    const tableHTML = p.table
+      ? `<h2 class="h2">${p.table.title}</h2>
+         <div class="tbl-wrap"><table class="tbl">
+           <thead><tr>${p.table.head.map(h => `<th>${h}</th>`).join('')}</tr></thead>
+           <tbody>${p.table.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>
+         </table></div>
+         ${p.table.note ? `<p class="note">${p.table.note}</p>` : ''}` : '';
+
+    app.innerHTML = `
+      <section class="hero">
+        <video autoplay muted loop playsinline preload="auto" poster="${p.img}">
+          <source src="${p.video}" type="video/mp4">
+        </video>
+        <span class="video-tag">Project video</span>
+        <div class="hero-inner">
+          <div class="crumbs"><a href="index.html">Home</a> / <a href="projects.html">Portfolio</a> / ${p.title}</div>
+          <span class="tag">${p.cat}</span>
+          <h1>${p.title}</h1>
+          <span class="pill ${p.status}">${statusLabel}</span>
+        </div>
+      </section>
+
+      <div class="layout">
+        <div class="main">
+          <p class="lead">${p.lead}</p>
+
+          <h2 class="h2">Project Overview</h2>
+          ${p.overview.map(t => `<p>${t}</p>`).join('')}
+
+          ${statsHTML}
+          ${tableHTML}
+
+          <h2 class="h2">Scope of Work</h2>
+          <ul class="scope">${p.scope.map(s => `<li>${s}</li>`).join('')}</ul>
+
+          <h2 class="h2">Photo Gallery</h2>
+          <div class="gallery">
+            <div><img src="${p.img}" alt="${p.title}" onerror="this.parentElement.style.display='none'"></div>
+            ${gallery.map(src => `<div><img src="${src}" alt="${p.title}" onerror="this.parentElement.style.display='none'"></div>`).join('')}
+          </div>
+        </div>
+
+        <aside class="side">
+          <div class="box">
+            <div class="box-head">Project Details</div>
+            <div class="row"><b>Client</b><span>${p.client}</span></div>
+            <div class="row"><b>Location</b><span>${p.location}</span></div>
+            <div class="row"><b>Status</b><span><span class="pill ${p.status}">${statusLabel}</span></span></div>
+            <div class="row"><b>Category</b><span>${p.cat}</span></div>
+            ${p.details.map(([k, v]) => `<div class="row"><b>${k}</b><span>${v}</span></div>`).join('')}
+            <div class="box-actions">
+              <a class="btn btn-outline" href="projects.html">&larr; Back to Portfolio</a>
+              <button class="btn btn-solid" id="enquire">Enquire Now</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <nav class="pager">
+        <a href="project.details.html?id=${prev.id}">&larr; Previous project</a>
+        <a href="projects.html">All projects</a>
+        <a href="project.details.html?id=${next.id}">Next project &rarr;</a>
+      </nav>`;
+  }
+
+  // =====================================================
+  // HEADER, MENU, INFORMATION FORM
+  // =====================================================
+  const burger = document.getElementById('burger');
+  const menu = document.getElementById('menu');
+  burger.addEventListener('click', () => menu.classList.toggle('open'));
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+
+  const drawer = document.getElementById('drawer');
+  const overlay = document.getElementById('drawerOverlay');
+  const openDrawer = (e) => { if (e) e.preventDefault(); drawer.classList.add('open'); overlay.classList.add('open'); };
+  const closeDrawer = () => { drawer.classList.remove('open'); overlay.classList.remove('open'); };
+  document.getElementById('infoTab').addEventListener('click', openDrawer);
+  document.getElementById('drawerClose').addEventListener('click', closeDrawer);
+  overlay.addEventListener('click', closeDrawer);
+  document.addEventListener('click', (e) => { if (e.target.id === 'enquire') openDrawer(e); });
+</script>
+</body>
+</html>
