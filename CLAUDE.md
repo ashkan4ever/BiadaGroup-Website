@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-The public marketing website for BIADA Group, a construction company working in Iraq and Türkiye. It is four hand-written static HTML pages plus `images/`. There is no build step, package manager, linter, test suite or backend, and the folder is not a git repository, so overwritten work can't be recovered from history.
+The public marketing website for BIADA Group, a construction company working in Iraq and Türkiye. It is four hand-written static HTML pages plus `images/`. There is no build step, package manager, linter, test suite or backend. The folder is a git repository, but only committed work can be recovered from history.
 
 Preview it from the project root:
 
@@ -18,8 +18,6 @@ python3 -m http.server 8000
 - `about.html`: about
 - `projects.html`: project list
 - `project.details.html?id=N`: one project (dot in the name, not a hyphen)
-
-`project.txt` is an older copy of `projects.html`, from before the "View details" button and popup were added. Don't edit it or copy from it.
 
 ## Architecture
 
