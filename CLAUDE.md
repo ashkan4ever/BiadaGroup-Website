@@ -12,6 +12,8 @@ Preview it from the project root:
 python3 -m http.server 8000
 ```
 
+The `main` branch is published as a preview at https://ashkan4ever.github.io/BiadaGroup-Website/ by GitHub Pages, so every push to `main` goes online. All four pages have a `noindex` robots tag to keep the preview out of search results. **Remove it from every page when the real site launches.**
+
 ## Pages
 
 - `index.html`: home
