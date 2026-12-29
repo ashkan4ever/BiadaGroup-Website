@@ -5,233 +5,328 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>About Us | BIADA Group</title>
 <style>
+  /* ===== Shared theme: copied from index.html, change all pages together ===== */
   :root{
     --navy:#0B1F4B;
+    --navy-d:#06142F;
+    --navy-l:#16336E;
     --lime:#D7F113;
-    --cream:#F4F6FA;
+    --lime-d:#B5CC0C;
     --white:#FFFFFF;
-    --muted:#5A6478;
+    --cream:#F4F6FA;
+    --cream-2:#EAEFF7;
+    --ink:#1B2433;
+    --muted:#5F6B7D;
+    --line:#D9E0EC;
+    --serif:Georgia,"Times New Roman",serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:"Segoe UI",Arial,sans-serif;color:var(--navy);background:var(--white);line-height:1.6}
-  a{text-decoration:none;color:inherit}
+  html{scroll-behavior:smooth;scroll-padding-top:110px}
+  body{font-family:var(--sans);color:var(--ink);background:var(--cream);line-height:1.7;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
   img{display:block;max-width:100%}
+  .container{width:min(1200px,90%);margin-inline:auto}
+  section{padding:104px 0}
+  h1,h2,h3{line-height:1.18;color:var(--navy);font-family:var(--serif);font-weight:400}
+  .kicker{display:block;color:var(--navy);font-weight:700;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;margin-bottom:1rem;font-family:var(--sans)}
+  .section-head{max-width:700px;margin:0 auto 3.5rem;text-align:center}
+  .section-head h2{font-size:clamp(2rem,3.4vw,2.8rem);margin-bottom:1rem}
+  .section-head p{color:var(--muted)}
+  .rule{display:block;width:44px;height:3px;background:var(--lime);margin:1.2rem 0 0}
+  .section-head .rule{margin:1.2rem auto 0}
 
-  /* ---------- Header ---------- */
-  .topbar{position:sticky;top:0;z-index:100;background:var(--white);height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;box-shadow:0 1px 0 rgba(11,31,75,.08)}
-  .topbar .logo img{height:44px;width:auto}
-  .burger{width:44px;height:44px;background:none;border:0;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:7px}
-  .burger span{display:block;height:2px;background:var(--navy);width:100%}
-  .burger span:nth-child(2){width:70%}
-  .menu{position:fixed;inset:72px 0 0 0;background:var(--navy);color:var(--white);transform:translateX(100%);transition:transform .35s ease;padding:40px;z-index:99}
-  .menu.open{transform:none}
-  .menu a{display:block;font-size:22px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.12)}
-  .menu a:hover{color:var(--lime)}
+  /* Buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;padding:1rem 1.9rem;font-weight:700;font-size:.78rem;letter-spacing:.16em;border:1px solid transparent;cursor:pointer;transition:.25s;font-family:inherit;text-transform:uppercase}
+  .btn-lime{background:var(--lime);color:var(--navy)}
+  .btn-lime:hover{background:var(--lime-d)}
+  .btn-line{background:transparent;color:var(--navy);border-color:var(--navy)}
+  .btn-line:hover{background:var(--navy);color:#fff}
 
-  /* ---------- Hero ---------- */
-  .hero{position:relative;height:520px;overflow:hidden}
-  .hero img{width:100%;height:100%;object-fit:cover;filter:grayscale(100%)}
-  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,31,75,.55),rgba(11,31,75,.15))}
-  .hero-text{position:absolute;left:8%;bottom:70px;z-index:2;color:var(--white);max-width:640px}
-  .hero-text h1{font-size:46px;line-height:1.15;font-weight:700}
-  .hero-text p{margin-top:12px;font-size:18px;color:var(--lime);font-weight:600}
+  /* Header */
+  .header-bar{position:absolute;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:2rem;padding:1.8rem 4%;background:transparent}
+  .brand{display:flex;align-items:center}
+  .logo{height:58px;width:auto}
+  .nav-links{display:flex;align-items:center;gap:1.7rem;list-style:none}
+  .nav-links a{color:#fff;font-weight:500;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;position:relative;padding:.3rem 0}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:2px;background:var(--lime);transition:.3s}
+  .nav-links a:hover::after,.nav-links a.active::after{width:100%}
+  .burger{display:none;background:none;border:none;cursor:pointer;width:44px;height:44px;flex-direction:column;justify-content:center;gap:6px;margin-left:auto}
+  .burger span{display:block;height:2px;width:26px;margin-inline:auto;background:#fff}
+  .nav-bg{color:var(--navy)!important;background:var(--lime);font-weight:800!important;padding:.6rem .9rem}
+  .nav-bg::after{display:none}
+  .nav-bg:hover{background:#fff}
 
-  /* ---------- Intro band ---------- */
-  .intro{background:var(--navy);color:var(--white);padding:90px 8%;text-align:center}
-  .intro .accent{width:70px;height:4px;background:var(--lime);margin:0 auto 28px;border-radius:2px}
-  .intro h2{font-size:38px;margin-bottom:24px}
-  .intro .intro-sub{color:var(--lime);font-weight:600;font-size:18px;margin-bottom:20px}
-  .intro .lead{max-width:860px;margin:0 auto;font-size:18px;color:rgba(255,255,255,.85)}
+  /* Stats bar */
+  .stats{background:var(--white);border-bottom:1px solid var(--line)}
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+  .stat{text-align:center;padding:2.8rem 1rem;border-left:1px solid var(--line)}
+  .stat:first-child{border-left:none}
+  .stat .ico{width:26px;height:26px;margin:0 auto .8rem;color:var(--navy)}
+  .stat .num{font-family:var(--serif);font-size:2.5rem;color:var(--navy);line-height:1.1;font-variant-numeric:tabular-nums}
+  .stat .lbl{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-top:.5rem}
+  .stat .sub{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:.2rem}
 
-  /* ---------- Split layout (text grid + tall image) ---------- */
-  .split{display:grid;grid-template-columns:1fr 1fr;gap:60px;padding:90px 8%;max-width:1400px;margin:0 auto;align-items:stretch}
-  .split-text{display:grid;grid-template-columns:1fr 1fr;gap:56px 48px;align-content:start}
-  .split-item h3{font-size:22px;line-height:1.3;margin-bottom:14px;color:var(--navy)}
-  .split-item p{color:var(--muted);font-size:16px;line-height:1.7}
-  .split-item::after{content:"";display:block;width:140px;height:2px;background:#cfd6e4;margin-top:28px}
-  .split-img{position:relative;min-height:620px;overflow:hidden;border-radius:4px}
-  .split-img img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
-  .split-img::before{content:"";position:absolute;top:0;right:0;width:38%;height:100%;background:var(--lime);opacity:.55;z-index:1}
+  /* Value cards */
+  .val-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1.2rem}
+  .val{background:var(--white);padding:2.2rem 1.5rem;border-top:3px solid var(--lime);transition:.3s}
+  .val:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.25)}
+  .val-no{font-family:var(--serif);font-size:1.9rem;color:var(--navy);line-height:1;margin-bottom:1rem}
+  .val h3{font-family:var(--sans);font-size:.9rem;font-weight:700;margin-bottom:.6rem;color:var(--navy)}
+  .val p{color:var(--muted);font-size:.85rem}
 
-  /* ---------- Stats ---------- */
-  .stats{background:var(--navy);padding:50px 8%;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px;text-align:center;color:var(--white)}
-  .stats strong{display:block;font-size:40px;color:var(--lime);font-variant-numeric:tabular-nums}
-  .stats span{font-size:15px;color:rgba(255,255,255,.85)}
+  /* Footer (navy) */
+  footer{background:var(--navy);color:#aebbd6;padding:4.5rem 0 1.6rem;border-top:1px solid rgba(255,255,255,.06)}
+  .foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:2.5rem;margin-bottom:3rem}
+  footer h4{color:var(--lime);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:1.2rem;font-family:var(--sans);font-weight:700}
+  footer ul{list-style:none}
+  footer li{margin-bottom:.6rem;font-size:.9rem}
+  footer li a:hover{color:var(--lime)}
+  .foot-logo{display:inline-block;margin-bottom:1rem}
+  .foot-logo .logo{height:60px}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:1.5rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:.8rem}
 
-  /* ---------- Ecosystem ---------- */
-  .ecosystem{background:var(--cream);padding:90px 8%}
-  .ecosystem .head{text-align:center;max-width:720px;margin:0 auto 50px}
-  .ecosystem .head h2{font-size:34px;margin-bottom:12px}
-  .ecosystem .head p{color:var(--muted)}
-  .eco-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;max-width:1100px;margin:0 auto}
-  .eco-item{background:var(--white);border-radius:10px;padding:28px 24px;border-top:4px solid var(--navy);box-shadow:0 6px 20px rgba(11,31,75,.06);transition:transform .35s ease,box-shadow .35s ease;cursor:default}
-  .eco-item:hover{transform:scale(1.06);box-shadow:0 18px 40px rgba(11,31,75,.18);position:relative;z-index:2}
-  .eco-item.highlight{background:var(--navy);color:var(--white);border-top-color:var(--lime)}
-  .eco-item h3{font-size:18px;margin-bottom:8px}
-  .eco-item p{font-size:14px;color:var(--muted)}
-  .eco-item.highlight p{color:rgba(255,255,255,.8)}
-  .eco-item .num{font-size:13px;font-weight:700;color:var(--lime);background:var(--navy);display:inline-block;padding:2px 8px;border-radius:4px;margin-bottom:10px}
+  /* Reveal */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
 
-  /* ---------- Explore boxes ---------- */
-  .explore{padding:90px 8%}
-  .explore h2{text-align:center;font-size:34px;margin-bottom:45px}
-  .explore-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;max-width:1000px;margin:0 auto}
-  .explore-card{display:block;background:var(--navy);color:var(--white);border-radius:12px;padding:50px 40px;transition:transform .3s ease,box-shadow .3s ease}
-  .explore-card:hover{transform:translateY(-6px);box-shadow:0 14px 30px rgba(11,31,75,.25)}
-  .explore-card h3{font-size:26px;margin-bottom:12px}
-  .explore-card p{color:rgba(255,255,255,.8);margin-bottom:24px}
-  .explore-card .arrow{color:var(--lime);font-weight:700;font-size:16px}
-  .explore-card.light{background:var(--cream);color:var(--navy)}
+  /* ===== This page only ===== */
+  /* Hero */
+  .hero{position:relative;height:560px;padding:0;overflow:hidden;color:#fff;background:var(--navy-d)}
+  .hero > img{width:100%;height:100%;object-fit:cover}
+  .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(6,20,47,.9) 0%,rgba(11,31,75,.55) 45%,rgba(11,31,75,.15) 100%)}
+  .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:180px;z-index:1;background:linear-gradient(to top,rgba(6,20,47,.75),transparent)}
+  .hero-text{position:absolute;left:0;right:0;bottom:72px;z-index:2}
+  .hero h1{color:#fff;font-size:clamp(2.6rem,5vw,4.3rem);line-height:1.1;max-width:720px;margin-bottom:1rem}
+  .hero-text p{max-width:560px;color:var(--lime);font-weight:700;font-size:clamp(1.05rem,1.6vw,1.3rem);font-family:var(--serif)}
+
+  /* Intro (navy) */
+  .intro{background:var(--navy);color:#fff}
+  .intro .section-head{max-width:860px;margin-bottom:0}
+  .intro h2{color:#fff}
+  .intro .intro-sub{color:var(--lime);font-size:1.1rem;font-weight:600;margin:1.6rem 0 .8rem}
+  .intro .lead{color:#c9d4ea}
+
+  /* Values beside a tall image */
+  .split{background:var(--cream-2)}
+  .split-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:4rem;align-items:stretch}
+  .split-text{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+  .split-img{position:relative;min-height:520px}
+  .split-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:10px;box-shadow:0 20px 40px rgba(11,31,75,.15)}
+
+  /* One company */
+  .ecosystem{background:var(--cream-2)}
+  .val.highlight{background:var(--navy)}
+  .val.highlight .val-no{color:var(--lime)}
+  .val.highlight h3{color:#fff}
+  .val.highlight p{color:#c9d4ea}
+
+  /* Explore */
+  .explore{background:var(--white)}
+  .explore-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+  .explore-card{display:flex;flex-direction:column;align-items:flex-start;background:var(--navy);border-top:3px solid var(--lime);padding:2.6rem;transition:.3s}
+  .explore-card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(11,31,75,.25)}
+  .explore-card h3{color:#fff;font-size:1.6rem;margin-bottom:.8rem}
+  .explore-card p{color:#c9d4ea;font-size:.95rem;margin-bottom:1.8rem}
+  .explore-card .btn{margin-top:auto}
+  .explore-card.light{background:var(--cream-2)}
+  .explore-card.light h3{color:var(--navy)}
   .explore-card.light p{color:var(--muted)}
-  .explore-card.light .arrow{color:var(--navy)}
 
-  /* ---------- Footer ---------- */
-  footer{background:var(--navy);color:rgba(255,255,255,.75);text-align:center;padding:30px 8%;font-size:14px}
-  footer a{color:var(--lime)}
-
-  /* ---------- Responsive ---------- */
+  /* Responsive: header, footer and shared parts */
+  @media (max-width:1100px){
+    .nav-links{gap:1.1rem}
+    .nav-links a{font-size:.64rem}
+  }
   @media (max-width:900px){
-    .split{grid-template-columns:1fr;padding:60px 6%}
+    .header-bar{padding:1.2rem 5%}
+    .logo{height:46px}
+    .nav-links{display:none}
+    .burger{display:flex}
+    .nav-links.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--navy);padding:1.6rem 5%;gap:1.2rem;align-items:flex-start}
+    .foot-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:640px){
+    section{padding:72px 0}
+    .foot-grid{grid-template-columns:1fr}
+    .stats-grid{grid-template-columns:1fr 1fr}
+    .stat:nth-child(3){border-left:none}
+  }
+  /* Responsive: this page */
+  @media (max-width:1100px){.val-grid{grid-template-columns:repeat(3,1fr)}}
+  @media (max-width:900px){
+    .split-grid{grid-template-columns:1fr;gap:2.5rem}
     .split-img{min-height:380px}
   }
-  @media (max-width:760px){
-    .hero{height:440px}
-    .hero-text h1{font-size:30px}
-    .intro h2,.ecosystem .head h2,.explore h2{font-size:28px}
-    .explore-grid{grid-template-columns:1fr}
-    .topbar{padding:0 20px}
-  }
-  @media (max-width:560px){
-    .split-text{grid-template-columns:1fr}
+  @media (max-width:640px){
+    .hero{height:480px}
+    .hero-text{bottom:56px}
+    .val-grid,.split-text,.explore-grid{grid-template-columns:1fr}
   }
 </style>
 </head>
 <body>
 
-<header class="topbar">
-  <a class="logo" href="index.html"><img src="images/biada-logo.png" alt="BIADA Group"></a>
-  <button class="burger" id="burger" aria-label="Open menu"><span></span><span></span><span></span></button>
+<header class="header-bar">
+  <a href="index.html" class="brand" aria-label="BIADA Construction home"><img class="logo" src="images/biada-logo.png" alt="BIADA Construction logo"></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+    <li><a href="index.html#services">Services</a></li>
+    <li><a href="index.html#biadago" class="nav-bg">BIADAGO</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+  </ul>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </header>
-
-<nav class="menu" id="menu">
-  <a href="index.html">Home</a>
-  <a href="about.html">About</a>
-  <a href="index.html#services">Services</a>
-  <a href="index.html#biadago">BIADAGO</a>
-  <a href="index.html#projects">Projects</a>
-  <a href="index.html#contact">Contact</a>
-</nav>
 
 <section class="hero">
   <img src="images/your-new-image.jpg" alt="Short description of the photo">
-  <div class="hero-text">
+  <div class="container hero-text">
     <h1>About BIADA Group</h1>
     <p>Engineering Progress. Constructing Confidence. Creating Lasting Value.</p>
   </div>
 </section>
 
 <section class="intro">
-  <div class="accent"></div>
-  <h2>Building with Purpose. Delivering with Excellence.</h2>
-  <p class="intro-sub">Engineering progress through quality, innovation, and commitment.</p>
-  <p class="lead">BIADA Group is dedicated to delivering reliable construction and engineering solutions through technical expertise, professional management, and a commitment to excellence. From structural works to complete building and finishing projects, we focus on quality, safety, efficiency, and sustainable development. Every project reflects our dedication to building lasting value and contributing to the development of our communities.</p>
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>Building with Purpose. Delivering with Excellence.</h2>
+      <span class="rule"></span>
+      <p class="intro-sub">Engineering progress through quality, innovation, and commitment.</p>
+      <p class="lead">BIADA Group is dedicated to delivering reliable construction and engineering solutions through technical expertise, professional management, and a commitment to excellence. From structural works to complete building and finishing projects, we focus on quality, safety, efficiency, and sustainable development. Every project reflects our dedication to building lasting value and contributing to the development of our communities.</p>
+    </div>
+  </div>
 </section>
 
 <section class="split">
-  <div class="split-text">
-    <div class="split-item">
-      <h3>Innovation and Development</h3>
-      <p>We believe in progress through innovation. By adopting modern construction technologies, effective project management systems, and improved engineering solutions, we continuously seek better ways to deliver efficient and reliable results.</p>
+  <div class="container split-grid">
+    <div class="split-text">
+      <div class="val reveal">
+        <h3>Innovation and Development</h3>
+        <p>We believe in progress through innovation. By adopting modern construction technologies, effective project management systems, and improved engineering solutions, we continuously seek better ways to deliver efficient and reliable results.</p>
+      </div>
+      <div class="val reveal">
+        <h3>Health, Safety and Environment</h3>
+        <p>The safety of our workforce and the protection of the environment are fundamental to our operations. We promote a strong safety culture, responsible site practices, and environmental awareness throughout every stage of construction.</p>
+      </div>
+      <div class="val reveal">
+        <h3>Integrity and Accountability</h3>
+        <p>We conduct our business with honesty, transparency, and responsibility. We value the trust of our clients, partners, and employees, and remain accountable for our commitments, decisions, and project outcomes.</p>
+      </div>
+      <div class="val reveal">
+        <h3>Partnership and Trust</h3>
+        <p>Strong relationships are the foundation of successful projects. We work closely with our clients, consultants, subcontractors, and partners to build lasting relationships based on mutual respect, cooperation, and trust.</p>
+      </div>
     </div>
-    <div class="split-item">
-      <h3>Health, Safety and Environment</h3>
-      <p>The safety of our workforce and the protection of the environment are fundamental to our operations. We promote a strong safety culture, responsible site practices, and environmental awareness throughout every stage of construction.</p>
+    <div class="split-img reveal">
+      <img src="images/about-biada-1.jpg" alt="BIADA Group construction site">
     </div>
-    <div class="split-item">
-      <h3>Integrity and Accountability</h3>
-      <p>We conduct our business with honesty, transparency, and responsibility. We value the trust of our clients, partners, and employees, and remain accountable for our commitments, decisions, and project outcomes.</p>
-    </div>
-    <div class="split-item">
-      <h3>Partnership and Trust</h3>
-      <p>Strong relationships are the foundation of successful projects. We work closely with our clients, consultants, subcontractors, and partners to build lasting relationships based on mutual respect, cooperation, and trust.</p>
-    </div>
-  </div>
-  <div class="split-img">
-    <img src="images/about-biada-1.jpg" alt="BIADA Group construction site">
   </div>
 </section>
 
-<section class="stats">
-  <div><strong data-count="12" data-suffix="+">0</strong><span>Years of experience</span></div>
-  <div><strong data-count="17" data-suffix="">0</strong><span>Completed projects</span></div>
-  <div><strong data-count="2600" data-suffix="+">0</strong><span>Residential units</span></div>
-  <div><strong data-count="5" data-suffix="">0</strong><span>Offices in 2 countries</span></div>
-</section>
+<div class="stats">
+  <div class="container stats-grid">
+    <div class="stat reveal"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><div class="num" data-target="12" data-suffix="+">12+</div><div class="lbl">Years</div><div class="sub">Experience</div></div>
+    <div class="stat reveal"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 21V9l8-5 8 5v12M9 21v-6h6v6"/></svg><div class="num" data-target="17" data-suffix="">17</div><div class="lbl">Completed</div><div class="sub">Projects</div></div>
+    <div class="stat reveal"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 21h18M5 21V8l7-4v17M12 21V11h7v10M8 11h1M8 14h1M8 17h1M15 14h1M15 17h1"/></svg><div class="num" data-target="2600" data-suffix="+">2,600+</div><div class="lbl">Residential</div><div class="sub">Units</div></div>
+    <div class="stat reveal"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg><div class="num" data-target="5" data-suffix="">5</div><div class="lbl">Offices</div><div class="sub">In 2 countries</div></div>
+  </div>
+</div>
 
 <section class="ecosystem">
-  <div class="head">
-    <h2>One Company, Complete Construction</h2>
-    <p>BIADA Group brings every discipline of a project under one roof, from first structure to final finish, supported by our BIADAGO project control platform.</p>
-  </div>
-  <div class="eco-grid">
-    <div class="eco-item"><span class="num">01</span><h3>Structure</h3><p>Concrete and structural works built to engineering specification.</p></div>
-    <div class="eco-item"><span class="num">02</span><h3>Finishing</h3><p>Interior and exterior finishing that completes every space.</p></div>
-    <div class="eco-item"><span class="num">03</span><h3>Mechanical (MEP)</h3><p>Mechanical, electrical and plumbing systems integrated from the start.</p></div>
-    <div class="eco-item"><span class="num">04</span><h3>Interior Design</h3><p>Design solutions that balance function, comfort and style.</p></div>
-    <div class="eco-item highlight"><span class="num">05</span><h3>Project Management</h3><p>Field, quality, finance and performance control through BIADAGO.</p></div>
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>One Company, Complete Construction</h2>
+      <span class="rule"></span>
+      <p style="margin-top:1.2rem">BIADA Group brings every discipline of a project under one roof, from first structure to final finish, supported by our BIADAGO project control platform.</p>
+    </div>
+    <div class="val-grid">
+      <div class="val reveal"><div class="val-no">01</div><h3>Structure</h3><p>Concrete and structural works built to engineering specification.</p></div>
+      <div class="val reveal"><div class="val-no">02</div><h3>Finishing</h3><p>Interior and exterior finishing that completes every space.</p></div>
+      <div class="val reveal"><div class="val-no">03</div><h3>Mechanical (MEP)</h3><p>Mechanical, electrical and plumbing systems integrated from the start.</p></div>
+      <div class="val reveal"><div class="val-no">04</div><h3>Interior Design</h3><p>Design solutions that balance function, comfort and style.</p></div>
+      <div class="val reveal highlight"><div class="val-no">05</div><h3>Project Management</h3><p>Field, quality, finance and performance control through BIADAGO.</p></div>
+    </div>
   </div>
 </section>
 
 <section class="explore">
-  <h2>Explore BIADA</h2>
-  <div class="explore-grid">
-    <a class="explore-card" href="index.html#services">
-      <h3>Our Services</h3>
-      <p>Structure, finishing, MEP, interior design and project management delivered as one integrated service.</p>
-      <span class="arrow">Explore services &rarr;</span>
-    </a>
-    <a class="explore-card light" href="index.html#projects">
-      <h3>Our Projects</h3>
-      <p>From Al-Fakhir Residential Towers to Qaiwan Heights, see the developments we have built and are building.</p>
-      <span class="arrow">Explore projects &rarr;</span>
-    </a>
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>Explore BIADA</h2>
+      <span class="rule"></span>
+    </div>
+    <div class="explore-grid reveal">
+      <a class="explore-card" href="index.html#services">
+        <h3>Our Services</h3>
+        <p>Structure, finishing, MEP, interior design and project management delivered as one integrated service.</p>
+        <span class="btn btn-lime">Explore services &rarr;</span>
+      </a>
+      <a class="explore-card light" href="index.html#projects">
+        <h3>Our Projects</h3>
+        <p>From Al-Fakhir Residential Towers to Qaiwan Heights, see the developments we have built and are building.</p>
+        <span class="btn btn-line">Explore projects &rarr;</span>
+      </a>
+    </div>
   </div>
 </section>
 
 <footer>
-  <p>BIADA Group &middot; <a href="tel:+902166066490">+90 216 606 6490</a> &middot; <a href="mailto:info@biadagroup.com">info@biadagroup.com</a></p>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <a href="index.html" class="foot-logo"><img class="logo" src="images/biada-logo.png" alt="BIADA Construction logo"></a>
+        <p>Building with Purpose. Delivering with Excellence.</p>
+      </div>
+      <div><h4>Company</h4><ul><li><a href="about.html">About us</a></li><li><a href="index.html#values">Core values</a></li><li><a href="index.html#contact">Contact</a></li></ul></div>
+      <div><h4>Services</h4><ul><li><a href="index.html#services">Structure</a></li><li><a href="index.html#services">Finishing</a></li><li><a href="index.html#services">Mechanical (MEP)</a></li><li><a href="index.html#services">Interior Design</a></li><li><a href="index.html#biadago">BIADAGO</a></li></ul></div>
+      <div><h4>Get in touch</h4><ul><li><a href="tel:+902166066490">+90 216 606 6490</a></li><li><a href="mailto:info@biadagroup.com">info@biadagroup.com</a></li><li><a href="https://www.biadagroup.com" target="_blank" rel="noopener">biadagroup.com</a></li></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; BIADA Group. All rights reserved.</span>
+      <span>Privacy · Terms</span>
+    </div>
+  </div>
 </footer>
 
 <script>
+  // Mobile menu
   const burger = document.getElementById('burger');
-  const menu = document.getElementById('menu');
-  burger.addEventListener('click', () => menu.classList.toggle('open'));
-  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+  const navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open);
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
 
-  // Counting animation for the stats bar
-  const counters = document.querySelectorAll('.stats strong[data-count]');
-  const countUp = (el) => {
-    const target = parseInt(el.dataset.count, 10);
+  // Counting numbers: count up with easing, then settle on the final value
+  function countUp(el){
+    const target = Number(el.dataset.target);
     const suffix = el.dataset.suffix || '';
     const duration = 1800;
-    const start = performance.now();
-    const step = (now) => {
-      const progress = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
+    const startTime = performance.now();
+    el.textContent = '0' + suffix;
+    function tick(now){
+      const p = Math.min((now - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
       el.textContent = Math.round(target * eased).toLocaleString('en-US') + suffix;
-      if (progress < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  };
-  const statObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        countUp(entry.target);
-        statObserver.unobserve(entry.target);
-      }
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  const countIo = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { countUp(e.target); countIo.unobserve(e.target); }
     });
   }, { threshold: 0.5 });
-  counters.forEach(el => statObserver.observe(el));
+  document.querySelectorAll('.stat .num').forEach(el => countIo.observe(el));
+
+  // Reveal on scroll
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 </script>
 </body>
 </html>

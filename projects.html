@@ -5,186 +5,213 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Projects | BIADA Group</title>
 <style>
+  /* ===== Shared theme: copied from index.html, change all pages together ===== */
   :root{
     --navy:#0B1F4B;
+    --navy-d:#06142F;
+    --navy-l:#16336E;
     --lime:#D7F113;
-    --cream:#F4F6FA;
+    --lime-d:#B5CC0C;
     --white:#FFFFFF;
-    --muted:#5A6478;
-    --line:#cfd6e4;
+    --cream:#F4F6FA;
+    --cream-2:#EAEFF7;
+    --ink:#1B2433;
+    --muted:#5F6B7D;
+    --line:#D9E0EC;
+    --serif:Georgia,"Times New Roman",serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{font-family:"Segoe UI",Arial,sans-serif;color:var(--navy);background:var(--white);line-height:1.6;overflow-x:hidden}
-  a{text-decoration:none;color:inherit}
+  html{scroll-behavior:smooth;scroll-padding-top:110px}
+  body{font-family:var(--sans);color:var(--ink);background:var(--cream);line-height:1.7;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
   img{display:block;max-width:100%}
+  .container{width:min(1200px,90%);margin-inline:auto}
+  section{padding:104px 0}
+  h1,h2,h3{line-height:1.18;color:var(--navy);font-family:var(--serif);font-weight:400}
+  .kicker{display:block;color:var(--navy);font-weight:700;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;margin-bottom:1rem;font-family:var(--sans)}
+  .section-head{max-width:700px;margin:0 auto 3.5rem;text-align:center}
+  .section-head h2{font-size:clamp(2rem,3.4vw,2.8rem);margin-bottom:1rem}
+  .section-head p{color:var(--muted)}
+  .rule{display:block;width:44px;height:3px;background:var(--lime);margin:1.2rem 0 0}
+  .section-head .rule{margin:1.2rem auto 0}
 
-  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
-  .reveal.visible{opacity:1;transform:none}
+  /* Buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;padding:1rem 1.9rem;font-weight:700;font-size:.78rem;letter-spacing:.16em;border:1px solid transparent;cursor:pointer;transition:.25s;font-family:inherit;text-transform:uppercase}
+  .btn-lime{background:var(--lime);color:var(--navy)}
+  .btn-lime:hover{background:var(--lime-d)}
+  .btn-line{background:transparent;color:var(--navy);border-color:var(--navy)}
+  .btn-line:hover{background:var(--navy);color:#fff}
 
-  /* ---------- Header ---------- */
-  .topbar{position:fixed;top:0;left:0;right:0;z-index:100;height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;background:var(--white);box-shadow:0 1px 0 rgba(11,31,75,.08)}
-  .topbar .logo img{height:44px;width:auto}
-  .nav{display:flex;align-items:center;gap:26px}
-  .nav a{font-size:13px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--navy);padding:6px 2px;border-bottom:2px solid transparent;transition:border-color .2s}
-  .nav a:hover{border-bottom-color:var(--lime)}
-  .nav a.active{background:var(--lime);padding:6px 8px;border-bottom-color:transparent}
-  .nav a.cta{border:1px solid var(--navy);padding:9px 14px;background:var(--navy);color:var(--lime)}
-  .nav a.cta:hover{background:var(--lime);color:var(--navy)}
-  .burger{width:44px;height:44px;background:none;border:0;cursor:pointer;display:none;flex-direction:column;justify-content:center;gap:7px}
-  .burger span{display:block;height:2px;background:var(--navy);width:100%}
-  .burger span:nth-child(2){width:70%}
-  .menu{position:fixed;inset:76px 0 0 0;background:var(--navy);color:var(--white);transform:translateX(100%);transition:transform .35s ease;padding:40px;z-index:99;overflow-y:auto}
-  .menu.open{transform:none}
-  .menu a{display:block;font-size:22px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.12)}
-  .menu a:hover{color:var(--lime)}
-  @media (max-width:1100px){ .nav{display:none} .burger{display:flex} }
+  /* Header */
+  .header-bar{position:absolute;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:2rem;padding:1.8rem 4%;background:transparent}
+  .brand{display:flex;align-items:center}
+  .logo{height:58px;width:auto}
+  .nav-links{display:flex;align-items:center;gap:1.7rem;list-style:none}
+  .nav-links a{color:#fff;font-weight:500;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;position:relative;padding:.3rem 0}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:2px;background:var(--lime);transition:.3s}
+  .nav-links a:hover::after,.nav-links a.active::after{width:100%}
+  .burger{display:none;background:none;border:none;cursor:pointer;width:44px;height:44px;flex-direction:column;justify-content:center;gap:6px;margin-left:auto}
+  .burger span{display:block;height:2px;width:26px;margin-inline:auto;background:#fff}
+  .nav-bg{color:var(--navy)!important;background:var(--lime);font-weight:800!important;padding:.6rem .9rem}
+  .nav-bg::after{display:none}
+  .nav-bg:hover{background:#fff}
 
-  /* ---------- Page header band ---------- */
-  .page-head{background:var(--navy);color:var(--white);padding:150px 8% 90px;margin-top:0}
-  .page-head .eyebrow{display:inline-block;color:var(--navy);background:var(--lime);font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:4px 10px;border-radius:3px;margin-bottom:18px}
-  .page-head h1{font-size:50px;line-height:1.15;margin-bottom:14px}
-  .page-head p{font-size:17px;color:rgba(255,255,255,.85);max-width:720px}
-  .page-head .count-line{margin-top:28px;display:flex;gap:40px;flex-wrap:wrap}
-  .page-head .count-line div{border-left:3px solid var(--lime);padding-left:14px}
-  .page-head .count-line strong{display:block;font-size:34px;color:var(--lime);line-height:1.1}
-  .page-head .count-line span{font-size:14px;color:rgba(255,255,255,.8)}
+  /* Status badges */
+  .badge{position:absolute;top:16px;left:16px;z-index:3;padding:.35rem .8rem;font-size:.65rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;background:var(--lime);color:var(--navy)}
+  .badge.done{background:var(--navy);color:var(--lime)}
 
-  /* ---------- Filter tabs ---------- */
-  .filters{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:76px;z-index:50}
-  .filters-inner{max-width:1300px;margin:0 auto;padding:0 8%;display:flex;gap:6px;overflow-x:auto}
-  .filter-btn{background:none;border:0;border-bottom:3px solid transparent;padding:20px 18px;font:inherit;font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);cursor:pointer;white-space:nowrap;transition:color .2s,border-color .2s}
-  .filter-btn:hover{color:var(--navy)}
-  .filter-btn.active{color:var(--navy);border-bottom-color:var(--lime)}
-  .filter-btn small{font-size:11px;color:var(--muted);margin-left:4px}
+  /* Footer (navy) */
+  footer{background:var(--navy);color:#aebbd6;padding:4.5rem 0 1.6rem;border-top:1px solid rgba(255,255,255,.06)}
+  .foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:2.5rem;margin-bottom:3rem}
+  footer h4{color:var(--lime);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:1.2rem;font-family:var(--sans);font-weight:700}
+  footer ul{list-style:none}
+  footer li{margin-bottom:.6rem;font-size:.9rem}
+  footer li a:hover{color:var(--lime)}
+  .foot-logo{display:inline-block;margin-bottom:1rem}
+  .foot-logo .logo{height:60px}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:1.5rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:.8rem}
 
-  /* ---------- Project grid ---------- */
-  .projects{background:var(--cream);padding:70px 8% 90px}
-  .proj-grid{max-width:1300px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:28px}
-  .card{background:var(--white);border-radius:10px;overflow:hidden;box-shadow:0 6px 20px rgba(11,31,75,.06);display:flex;flex-direction:column;transition:transform .35s ease,box-shadow .35s ease}
-  .card:hover{transform:translateY(-6px);box-shadow:0 16px 36px rgba(11,31,75,.16)}
-  .card.hide{display:none}
-  .card-img{position:relative;height:210px;background:var(--navy);overflow:hidden}
-  .card-img img{width:100%;height:100%;object-fit:cover;filter:grayscale(30%);transition:transform .6s ease,filter .6s ease}
-  .card:hover .card-img img{transform:scale(1.06);filter:grayscale(0%)}
-  .card-status{position:absolute;top:14px;right:14px;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:4px 9px;border-radius:3px}
-  .card-status.progress{background:var(--lime);color:var(--navy)}
-  .card-status.done{background:var(--navy);color:var(--white)}
-  .card-body{padding:24px 24px 26px;display:flex;flex-direction:column;flex:1}
-  .card-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--navy);background:var(--cream);border-left:3px solid var(--lime);padding:3px 9px;margin-bottom:12px;align-self:flex-start}
-  .card h3{font-size:20px;line-height:1.3;margin-bottom:10px}
-  .card .desc{font-size:14px;color:var(--muted);margin-bottom:18px}
-  .card-meta{margin-top:auto;border-top:1px solid var(--line);padding-top:14px;display:grid;gap:6px;font-size:13px;color:var(--muted)}
-  .card-meta div{display:flex;gap:8px;align-items:flex-start}
-  .card-meta b{color:var(--navy);font-weight:600;min-width:62px}
-  .empty{text-align:center;color:var(--muted);padding:60px 0;display:none}
-
-  /* ---------- Contact band ---------- */
-  .contact-band{background:var(--navy);color:var(--white);text-align:center;padding:90px 8%}
-  .contact-band h2{font-size:36px;margin-bottom:14px}
-  .contact-band p{color:rgba(255,255,255,.8);margin-bottom:28px}
-  .btn{display:inline-block;padding:14px 26px;border-radius:6px;font-weight:700;letter-spacing:.5px;background:var(--lime);color:var(--navy);transition:background .25s,transform .25s;cursor:pointer;border:0;font-size:15px}
-  .btn:hover{transform:translateY(-2px);background:#e4ff3a}
-
-  /* ---------- Footer ---------- */
-  footer{background:#071534;color:rgba(255,255,255,.75);padding:50px 8% 30px;font-size:14px}
-  .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;max-width:1300px;margin:0 auto 30px}
-  .foot-grid img{height:44px;margin-bottom:14px}
-  footer h4{color:var(--white);font-size:15px;margin-bottom:14px}
-  footer a{display:block;margin-bottom:8px;color:rgba(255,255,255,.75);transition:color .2s}
-  footer a:hover{color:var(--lime)}
-  .foot-bottom{text-align:center;border-top:1px solid rgba(255,255,255,.12);padding-top:20px;font-size:13px}
-
-  /* ---------- WhatsApp ---------- */
-  .whatsapp{position:fixed;left:24px;bottom:24px;z-index:120;width:56px;height:56px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,0,0,.25);transition:transform .25s}
-  .whatsapp:hover{transform:scale(1.08)}
-  .whatsapp svg{width:30px;height:30px;fill:var(--white)}
-
-  /* ---------- Information form tab and drawer ---------- */
-  .info-tab{position:fixed;right:0;top:50%;background:var(--lime);color:var(--navy);border:0;padding:18px 12px;font-weight:700;letter-spacing:2px;font-size:13px;text-transform:uppercase;cursor:pointer;writing-mode:vertical-rl;transform:translateY(-50%) rotate(180deg);z-index:98}
-  .drawer{position:fixed;top:0;right:0;height:100%;width:380px;max-width:100%;background:var(--white);box-shadow:-10px 0 30px rgba(11,31,75,.15);transform:translateX(100%);transition:transform .35s ease;z-index:200;padding:40px 32px;overflow-y:auto}
+  /* Side tab, WhatsApp, info drawer */
+  .side-form{position:fixed;right:0;top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;background:var(--lime);color:var(--navy);padding:1.4rem .9rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:.72rem;cursor:pointer;z-index:150;border:none;font-family:inherit}
+  .side-form:hover{background:var(--navy);color:var(--lime)}
+  .whatsapp{position:fixed;right:0;bottom:120px;width:56px;height:56px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:1.5rem;z-index:150;transition:.25s}
+  .whatsapp:hover{background:#25D366}
+  .drawer{position:fixed;top:0;right:0;height:100vh;width:min(440px,92%);background:var(--cream);z-index:300;box-shadow:-12px 0 36px rgba(0,0,0,.2);transform:translateX(100%);transition:transform .4s ease;padding:2.6rem 2.2rem;overflow-y:auto}
   .drawer.open{transform:none}
-  .drawer h3{font-size:24px;margin-bottom:8px}
-  .drawer > p{color:var(--muted);font-size:14px;margin-bottom:24px}
-  .drawer label{display:block;font-size:13px;font-weight:600;margin-bottom:14px}
-  .drawer input,.drawer textarea{width:100%;margin-top:6px;padding:11px 12px;border:1px solid var(--line);border-radius:6px;font:inherit;font-size:15px}
-  .drawer textarea{min-height:110px;resize:vertical}
-  .drawer button[type=submit]{width:100%;background:var(--navy);color:var(--lime);border:0;padding:14px;font-weight:700;letter-spacing:1px;border-radius:6px;cursor:pointer}
-  .drawer .close{position:absolute;top:18px;right:22px;background:none;border:0;font-size:28px;color:var(--navy);cursor:pointer}
-  .drawer-overlay{position:fixed;inset:0;background:rgba(11,31,75,.4);opacity:0;pointer-events:none;transition:opacity .35s;z-index:150}
+  .drawer-close{position:absolute;top:1rem;right:1.2rem;background:none;border:none;font-size:1.8rem;cursor:pointer;color:var(--navy)}
+  .drawer h3{font-size:1.6rem;margin-bottom:.4rem}
+  .drawer > p{color:var(--muted);margin-bottom:1.6rem;font-size:.95rem}
+  .field{margin-bottom:1rem}
+  label{display:block;font-size:.82rem;font-weight:700;color:var(--navy);margin-bottom:.35rem;letter-spacing:.04em}
+  input,select,textarea{width:100%;padding:.85rem 1rem;border:1px solid var(--line);font:inherit;background:var(--white);color:var(--ink)}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--lime-d)}
+  textarea{min-height:110px;resize:vertical}
+  .drawer .btn,.contact-form .btn{width:100%}
+  .form-ok{display:none;margin-top:1rem;padding:.9rem;background:#F6FBD3;color:var(--navy);font-weight:600}
+
+  /* Reveal */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ===== This page only ===== */
+  .drawer-overlay{position:fixed;inset:0;background:rgba(6,20,47,.5);opacity:0;pointer-events:none;transition:opacity .35s;z-index:250}
   .drawer-overlay.open{opacity:1;pointer-events:auto}
 
-  /* ---------- Responsive ---------- */
-  @media (max-width:1000px){ .foot-grid{grid-template-columns:1fr} }
-  @media (max-width:700px){
-    .topbar{padding:0 20px}
-    .page-head{padding:120px 6% 60px}
-    .page-head h1{font-size:34px}
-    .projects{padding:50px 6%}
-    .filters-inner{padding:0 6%}
-  }
-  /* ---------- View details button ---------- */
-  .details-btn{display:block;text-align:center;margin-top:18px;width:100%;background:var(--navy);color:var(--lime);border:0;padding:12px 16px;font:inherit;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;border-radius:6px;cursor:pointer;transition:background .25s,color .25s}
-  .details-btn:hover{background:var(--lime);color:var(--navy)}
+  /* Page header (navy) */
+  .page-head{background:var(--navy);color:#fff;padding:176px 0 88px}
+  .page-head .kicker{color:var(--lime)}
+  .page-head h1{color:#fff;font-size:clamp(2.4rem,4.4vw,3.6rem);line-height:1.1;max-width:820px;margin-bottom:1.2rem}
+  .page-head p{color:#c9d4ea;font-size:1rem;max-width:620px}
+  .count-line{margin-top:2.6rem;display:flex;gap:2.6rem;flex-wrap:wrap}
+  .count-line div{border-left:2px solid var(--lime);padding-left:.9rem}
+  .count-line strong{display:block;font-family:var(--serif);font-weight:400;font-size:2.5rem;line-height:1.1;color:#fff;font-variant-numeric:tabular-nums}
+  .count-line span{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:#c9d4ea}
 
-  /* ---------- Project details popup ---------- */
-  .modal-overlay{position:fixed;inset:0;background:rgba(11,31,75,.6);opacity:0;pointer-events:none;transition:opacity .3s;z-index:300}
+  /* Filter tabs */
+  .filters{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+  .filters-inner{display:flex;gap:2rem;overflow-x:auto;scrollbar-width:none}
+  .filters-inner::-webkit-scrollbar{display:none}
+  .filter-btn{background:none;border:0;border-bottom:3px solid transparent;padding:1.4rem 0;font:inherit;font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);cursor:pointer;white-space:nowrap;transition:.25s}
+  .filter-btn:hover,.filter-btn.active{color:var(--navy)}
+  .filter-btn.active{border-bottom-color:var(--lime)}
+  .filter-btn small{font-size:.68rem;letter-spacing:.06em;color:var(--muted);margin-left:.2rem}
+
+  /* Project cards */
+  .projects{background:var(--cream-2)}
+  .proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+  .card{background:var(--white);border-top:3px solid var(--lime);display:flex;flex-direction:column}
+  .card.hide{display:none}
+  .card-img{position:relative;height:240px;background:var(--navy);overflow:hidden}
+  .card-img img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+  .card:hover .card-img img{transform:scale(1.05)}
+  .card-body{padding:1.8rem 1.6rem 1.6rem;display:flex;flex-direction:column;flex:1}
+  .card .kicker{color:var(--muted);font-size:.68rem;letter-spacing:.18em;margin-bottom:.6rem}
+  .card h3{font-size:1.4rem;margin-bottom:.8rem}
+  .card .desc{color:var(--muted);font-size:.86rem;line-height:1.6;margin-bottom:1.4rem}
+  .card-meta{margin-top:auto;border-top:1px solid var(--line);padding-top:1rem;display:grid;gap:.4rem;font-size:.86rem}
+  .card-meta div{display:flex;gap:.8rem;align-items:baseline}
+  .card-meta b{flex:0 0 76px;font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .card .btn{width:100%;margin-top:1.4rem}
+  .empty{text-align:center;color:var(--muted);padding:60px 0;display:none}
+
+  /* Contact band (dark navy) */
+  .contact-band{background:var(--navy-d);color:#fff;text-align:center}
+  .contact-band .section-head{margin-bottom:2.2rem}
+  .contact-band h2{color:#fff}
+  .contact-band p{color:#c9d4ea;margin-top:1.2rem}
+
+  /* Project details popup */
+  .modal-overlay{position:fixed;inset:0;background:rgba(6,20,47,.6);opacity:0;pointer-events:none;transition:opacity .3s;z-index:300}
   .modal-overlay.open{opacity:1;pointer-events:auto}
-  .modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-48%);width:min(680px,92%);max-height:90vh;overflow-y:auto;background:var(--white);border-radius:12px;box-shadow:0 24px 60px rgba(11,31,75,.35);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:310}
+  .modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-48%);width:min(680px,92%);max-height:90vh;overflow-y:auto;background:var(--white);border-top:3px solid var(--lime);box-shadow:0 24px 60px rgba(11,31,75,.35);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:310}
   .modal.open{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
-  .modal-img{height:280px;overflow:hidden;background:var(--navy);border-radius:12px 12px 0 0}
+  .modal-img{height:280px;overflow:hidden;background:var(--navy)}
   .modal-img img{width:100%;height:100%;object-fit:cover}
-  .modal-body{padding:28px 32px 34px}
-  .modal-body h3{font-size:24px;line-height:1.3;margin:12px 0}
-  .modal-desc{color:var(--muted);font-size:15px;margin-bottom:22px}
-  .modal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;border-top:1px solid var(--line);padding-top:18px}
-  .modal-grid b{display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:4px}
-  .modal-grid span{font-size:15px;color:var(--navy);font-weight:600}
-  .modal-close{position:absolute;top:12px;right:14px;width:38px;height:38px;border-radius:50%;background:var(--white);border:0;font-size:24px;line-height:1;color:var(--navy);cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+  .modal-body{padding:2rem}
+  .modal-body h3{font-size:1.6rem;margin-bottom:.8rem}
+  .modal-desc{color:var(--muted);font-size:.95rem;margin-bottom:1.4rem}
+  .modal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;border-top:1px solid var(--line);padding-top:1.2rem}
+  .modal-grid b{display:block;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .modal-close{position:absolute;top:12px;right:14px;width:46px;height:46px;background:var(--navy);border:1px solid var(--lime);font-size:1.4rem;line-height:1;color:var(--lime);cursor:pointer}
 
+  /* Responsive: header, footer and shared parts */
+  @media (max-width:1100px){
+    .nav-links{gap:1.1rem}
+    .nav-links a{font-size:.64rem}
+  }
+  @media (max-width:900px){
+    .header-bar{padding:1.2rem 5%}
+    .logo{height:46px}
+    .nav-links{display:none}
+    .burger{display:flex}
+    .nav-links.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--navy);padding:1.6rem 5%;gap:1.2rem;align-items:flex-start}
+    .foot-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:640px){
+    section{padding:72px 0}
+    .foot-grid{grid-template-columns:1fr}
+    .side-form{font-size:.66rem;padding:1rem .6rem}
+  }
+  /* Responsive: this page */
+  @media (max-width:1100px){.proj-grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:640px){
+    .page-head{padding:128px 0 64px}
+    .count-line{gap:1.6rem}
+    .proj-grid{grid-template-columns:1fr}
+  }
 </style>
 </head>
 <body>
 
-<header class="topbar" id="topbar">
-  <a class="logo" href="index.html"><img src="images/biada-logo.png" alt="BIADA Group"></a>
-  <nav class="nav">
-    <a href="index.html">Home</a>
-    <a href="about.html">About</a>
-    <a href="index.html#services">Services</a>
-    <a href="index.html#biadago">BIADAGO</a>
-    <a href="projects.html" class="active">Projects</a>
-    <a href="index.html#process">Process</a>
-    <a href="index.html#contact">Contact</a>
-    <a href="index.html#contact" class="cta">Get a Consultation</a>
-  </nav>
-  <button class="burger" id="burger" aria-label="Open menu"><span></span><span></span><span></span></button>
+<header class="header-bar">
+  <a href="index.html" class="brand" aria-label="BIADA Construction home"><img class="logo" src="images/biada-logo.png" alt="BIADA Construction logo"></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="index.html#services">Services</a></li>
+    <li><a href="index.html#biadago" class="nav-bg">BIADAGO</a></li>
+    <li><a href="projects.html" class="active">Projects</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+  </ul>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </header>
 
-<nav class="menu" id="menu">
-  <a href="index.html">Home</a>
-  <a href="about.html">About</a>
-  <a href="index.html#services">Services</a>
-  <a href="index.html#biadago">BIADAGO</a>
-  <a href="projects.html">Projects</a>
-  <a href="index.html#process">Process</a>
-  <a href="index.html#contact">Contact</a>
-  <a href="index.html#contact">Get a Consultation</a>
-</nav>
-
 <section class="page-head">
-  <span class="eyebrow">Our Projects</span>
-  <h1>Developments We Have Built and Are Building</h1>
-  <p>Residential, infrastructure and public works delivered across Iraq and Türkiye, from structure to handover.</p>
-  <div class="count-line">
-    <div><strong>14</strong><span>Projects</span></div>
-    <div><strong id="cntProgress">3</strong><span>In progress</span></div>
-    <div><strong id="cntDone">11</strong><span>Completed</span></div>
+  <div class="container">
+    <span class="kicker">Our Projects</span>
+    <h1>Developments We Have Built and Are Building</h1>
+    <p>Residential, infrastructure and public works delivered across Iraq and Türkiye, from structure to handover.</p>
+    <div class="count-line">
+      <div><strong>14</strong><span>Projects</span></div>
+      <div><strong id="cntProgress">3</strong><span>In progress</span></div>
+      <div><strong id="cntDone">11</strong><span>Completed</span></div>
+    </div>
   </div>
 </section>
 
 <div class="filters">
-  <div class="filters-inner" id="filters">
+  <div class="container filters-inner" id="filters">
     <button class="filter-btn active" data-filter="all">All Projects <small id="c-all"></small></button>
     <button class="filter-btn" data-filter="residential">Residential <small id="c-residential"></small></button>
     <button class="filter-btn" data-filter="infrastructure">Infrastructure <small id="c-infrastructure"></small></button>
@@ -193,54 +220,55 @@
 </div>
 
 <section class="projects">
-  <div class="proj-grid" id="projGrid"></div>
-  <p class="empty" id="empty">No projects in this category.</p>
+  <div class="container">
+    <div class="proj-grid" id="projGrid"></div>
+    <p class="empty" id="empty">No projects in this category.</p>
+  </div>
 </section>
 
 <section class="contact-band" id="contact">
-  <h2>Ready to Build With Us?</h2>
-  <p>Tell us about your project and our team will get back to you.</p>
-  <button class="btn" id="contactOpen">Get a Consultation</button>
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>Ready to Build With Us?</h2>
+      <span class="rule"></span>
+      <p>Tell us about your project and our team will get back to you.</p>
+    </div>
+    <button class="btn btn-lime" id="contactOpen">Get a Consultation</button>
+  </div>
 </section>
 
 <footer>
-  <div class="foot-grid">
-    <div>
-      <img src="images/biada-logo.png" alt="BIADA Group">
-      <p>Building with Purpose. Delivering with Excellence.</p>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <a href="index.html" class="foot-logo"><img class="logo" src="images/biada-logo.png" alt="BIADA Construction logo"></a>
+        <p>Building with Purpose. Delivering with Excellence.</p>
+      </div>
+      <div><h4>Company</h4><ul><li><a href="about.html">About us</a></li><li><a href="index.html#values">Core values</a></li><li><a href="index.html#contact">Contact</a></li></ul></div>
+      <div><h4>Services</h4><ul><li><a href="index.html#services">Structure</a></li><li><a href="index.html#services">Finishing</a></li><li><a href="index.html#services">Mechanical (MEP)</a></li><li><a href="index.html#services">Interior Design</a></li><li><a href="index.html#biadago">BIADAGO</a></li></ul></div>
+      <div><h4>Get in touch</h4><ul><li><a href="tel:+902166066490">+90 216 606 6490</a></li><li><a href="mailto:info@biadagroup.com">info@biadagroup.com</a></li><li><a href="https://www.biadagroup.com" target="_blank" rel="noopener">biadagroup.com</a></li></ul></div>
     </div>
-    <div>
-      <h4>Explore</h4>
-      <a href="about.html">About</a>
-      <a href="index.html#services">Services</a>
-      <a href="index.html#biadago">BIADAGO</a>
-      <a href="projects.html">Projects</a>
-    </div>
-    <div>
-      <h4>Contact</h4>
-      <a href="tel:+902166066490">+90 216 606 6490</a>
-      <a href="mailto:info@biadagroup.com">info@biadagroup.com</a>
+    <div class="foot-bottom">
+      <span>&copy; BIADA Group. All rights reserved.</span>
+      <span>Privacy · Terms</span>
     </div>
   </div>
-  <div class="foot-bottom">&copy; BIADA Group. All rights reserved.</div>
 </footer>
 
-<a class="whatsapp" href="https://wa.me/902166066490" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
-  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
-</a>
+<a class="whatsapp" href="https://wa.me/902166066490" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">&#9742;</a>
 
-<button class="info-tab" id="infoTab">Information Form</button>
+<button class="side-form" id="infoTab">Information Form</button>
 <div class="drawer-overlay" id="drawerOverlay"></div>
 <aside class="drawer" id="drawer">
-  <button class="close" id="drawerClose" aria-label="Close form">&times;</button>
+  <button class="drawer-close" id="drawerClose" aria-label="Close form">&times;</button>
   <h3>Information Form</h3>
   <p>Tell us about your project and we will get back to you.</p>
   <form action="#" method="post">
-    <label>Full name<input type="text" name="name" required></label>
-    <label>Email<input type="email" name="email" required></label>
-    <label>Phone<input type="tel" name="phone"></label>
-    <label>Project details<textarea name="message"></textarea></label>
-    <button type="submit">Send</button>
+    <div class="field"><label for="i-name">Full name</label><input id="i-name" type="text" name="name" required></div>
+    <div class="field"><label for="i-email">Email</label><input id="i-email" type="email" name="email" required></div>
+    <div class="field"><label for="i-phone">Phone</label><input id="i-phone" type="tel" name="phone"></div>
+    <div class="field"><label for="i-msg">Project details</label><textarea id="i-msg" name="message"></textarea></div>
+    <button class="btn btn-lime" type="submit">Send</button>
   </form>
 </aside>
 
@@ -249,7 +277,7 @@
   <button class="modal-close" id="modalClose" aria-label="Close details">&times;</button>
   <div class="modal-img"><img id="mImg" src="" alt=""></div>
   <div class="modal-body">
-    <span class="card-tag" id="mTag"></span>
+    <span class="kicker" id="mTag"></span>
     <h3 id="mTitle"></h3>
     <p class="modal-desc" id="mDesc"></p>
     <div class="modal-grid">
@@ -314,18 +342,18 @@
   grid.innerHTML = projects.map((p, i) => `
     <article class="card reveal" data-cat="${p.cat}">
       <div class="card-img">
-        <img src="${p.img}" alt="${p.title}" loading="lazy">
-        <span class="card-status ${p.status}">${statusText[p.status]}</span>
+        <img src="${p.img}" alt="${p.title}" loading="lazy" onerror="this.remove()">
+        <span class="badge ${p.status}">${statusText[p.status]}</span>
       </div>
       <div class="card-body">
-        <span class="card-tag">${p.tag}</span>
+        <span class="kicker">${p.tag}</span>
         <h3>${p.title}</h3>
         <p class="desc">${p.desc}</p>
         <div class="card-meta">
           <div><b>Location</b><span>${p.location}</span></div>
           ${p.client !== '—' ? `<div><b>Client</b><span>${p.client}</span></div>` : ''}
         </div>
-        <a class="details-btn" href="project.details.html?id=${i + 1}">View details</a>
+        <a class="btn btn-line" href="project.details.html?id=${i + 1}">View details</a>
       </div>
     </article>`).join('');
 
@@ -379,17 +407,19 @@
     });
   });
 
-  // ---------- Header, menu, reveal, drawer ----------
-  const topbar = document.getElementById('topbar');
+  // ---------- Mobile menu, reveal, drawer ----------
   const burger = document.getElementById('burger');
-  const menu = document.getElementById('menu');
-  burger.addEventListener('click', () => menu.classList.toggle('open'));
-  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+  const navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open);
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
 
   const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
+        entry.target.classList.add('in');
         revealObserver.unobserve(entry.target);
       }
     });

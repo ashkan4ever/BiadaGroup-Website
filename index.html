@@ -35,8 +35,6 @@
   .section-head p{color:var(--muted)}
   .rule{display:block;width:44px;height:3px;background:var(--lime);margin:1.2rem 0 0}
   .section-head .rule{margin:1.2rem auto 0}
-  .link-arrow{display:inline-flex;gap:.6rem;align-items:center;font-weight:700;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--navy);border-bottom:2px solid var(--lime);padding-bottom:.2rem}
-  .link-arrow:hover{color:var(--navy-l)}
 
   /* Buttons */
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;padding:1rem 1.9rem;font-weight:700;font-size:.78rem;letter-spacing:.16em;border:1px solid transparent;cursor:pointer;transition:.25s;font-family:inherit;text-transform:uppercase}
@@ -60,23 +58,17 @@
   .nav-links a{color:#fff;font-weight:500;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;position:relative;padding:.3rem 0}
   .nav-links a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:2px;background:var(--lime);transition:.3s}
   .nav-links a:hover::after,.nav-links a.active::after{width:100%}
-  .nav-cta{border:1px solid var(--lime);padding:.75rem 1.1rem;color:var(--lime)!important;font-weight:700!important;white-space:nowrap}
-  .nav-cta:hover{background:var(--lime);color:var(--navy)!important}
-  .nav-cta::after{display:none}
   .burger{display:none;background:none;border:none;cursor:pointer;width:44px;height:44px;flex-direction:column;justify-content:center;gap:6px;margin-left:auto}
   .burger span{display:block;height:2px;width:26px;margin-inline:auto;background:#fff}
 
   /* Hero content */
   .hero-content{position:absolute;left:0;right:0;top:52%;transform:translateY(-50%);z-index:5}
   .hero h1{color:#fff;font-size:clamp(2.6rem,5vw,4.3rem);line-height:1.1;max-width:720px;margin-bottom:1.4rem}
-  .hero-sub{font-size:clamp(1rem,1.4vw,1.15rem);color:#e6ecf7;margin-bottom:1.4rem;max-width:560px}
   .hero-tag{max-width:560px;color:var(--lime);font-weight:700;font-size:clamp(1.05rem,1.6vw,1.3rem);font-family:var(--serif);margin-bottom:.3rem}
   .hero-tag-sub{max-width:560px;color:#c9d4ea;margin-bottom:2.4rem;font-size:.98rem}
   .hero-intro{transition:opacity .9s ease}
   .hero-intro.hide{opacity:0;pointer-events:none}
-  .scroll-cue{position:absolute;left:5%;bottom:2.6rem;z-index:6;width:26px;height:40px;border:1px solid rgba(255,255,255,.6);border-radius:14px;display:flex;justify-content:center;padding-top:8px}
-  .scroll-cue::after{content:"";width:3px;height:8px;border-radius:2px;background:var(--lime)}
-  .slide-name{position:absolute;left:calc(5% + 50px);bottom:2.7rem;z-index:10;color:#fff;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.72rem;border-left:2px solid var(--lime);padding-left:.9rem}
+  .slide-name{position:absolute;left:5%;bottom:2.7rem;z-index:10;color:#fff;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.72rem;border-left:2px solid var(--lime);padding-left:.9rem}
   .ctrl{position:absolute;right:5%;bottom:2.2rem;z-index:10;display:flex;gap:.6rem}
   .ctrl button{width:46px;height:46px;border:1px solid rgba(255,255,255,.4);background:rgba(6,20,47,.3);color:#fff;font-size:1.2rem;cursor:pointer;transition:.25s;display:grid;place-items:center}
   .ctrl button:hover{background:var(--lime);border-color:var(--lime);color:var(--navy)}
@@ -95,9 +87,9 @@
   .stat .sub{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:.2rem}
 
   /* About (light) */
-  .about{background:var(--white);color:var(--ink);padding:0}
+  .about{background:var(--cream-2);color:var(--ink);padding:0}
   .about-grid{display:grid;grid-template-columns:1fr 1.1fr}
-  .about-img{display:flex;align-items:center;justify-content:center;padding:96px 6%;background:var(--cream)}
+  .about-img{display:flex;align-items:center;justify-content:center;padding:96px 6%}
   .about-img img{width:100%;max-width:420px;height:340px;object-fit:cover;border-radius:10px;box-shadow:0 20px 40px rgba(11,31,75,.15)}
   .about-text{padding:96px 7%;display:flex;flex-direction:column;justify-content:center}
   .about h2{color:var(--navy);font-size:clamp(2rem,3vw,2.7rem);margin-bottom:1.2rem}
@@ -106,10 +98,7 @@
   .about-lead{color:var(--navy-l);font-size:1.1rem;font-weight:600;margin-bottom:.8rem}
 
   /* Services */
-  .services{background:var(--cream)}
-  .services-top{display:grid;grid-template-columns:1fr 1.6fr;gap:4rem;align-items:start;margin-bottom:3.5rem}
-  .services-top h2{font-size:clamp(2rem,3.2vw,2.7rem)}
-  .services-top p{color:var(--muted);margin-bottom:1.6rem;font-size:.95rem}
+  .services{background:var(--white)}
   .svc-grid{display:grid;grid-template-columns:repeat(5,1fr)}
   .svc{padding:1.5rem 1.4rem;text-align:center;border-left:1px solid var(--line);transition:.3s}
   .svc:first-child{border-left:none}
@@ -144,20 +133,29 @@
 
   /* Projects */
   .projects{background:var(--cream-2)}
-  .proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
-  .proj{position:relative;height:380px;overflow:hidden;display:block;background:var(--navy)}
+  .proj-slider{position:relative}
+  .proj-row{display:flex;gap:1.4rem;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+  .proj-row::-webkit-scrollbar{display:none}
+  .proj{flex:0 0 calc((100% - 2.8rem)/3);scroll-snap-align:start;position:relative;height:380px;overflow:hidden;display:block;background:var(--navy)}
   .proj img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
   .proj:hover img{transform:scale(1.05)}
+  .proj:focus-visible{outline:3px solid var(--lime);outline-offset:-3px}
   .proj::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(6,20,47,.92) 0%,rgba(6,20,47,0) 60%)}
   .proj-info{position:absolute;left:0;right:0;bottom:0;padding:1.6rem;z-index:2;color:#fff}
   .proj-info h3{color:#fff;font-size:1.4rem;margin-bottom:.2rem}
   .proj-info span{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#c9d4ea;font-weight:600}
   .badge{position:absolute;top:16px;left:16px;z-index:3;padding:.35rem .8rem;font-size:.65rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;background:var(--lime);color:var(--navy)}
   .badge.done{background:var(--navy);color:var(--lime)}
+  .proj-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:46px;height:46px;border:1px solid var(--lime);background:var(--navy);color:var(--lime);font-size:1.4rem;line-height:1;cursor:pointer;transition:.25s;display:grid;place-items:center}
+  .proj-nav.prev{left:20px}
+  .proj-nav.next{right:20px}
+  .proj-nav:hover{background:var(--lime);color:var(--navy)}
+  .proj-nav:disabled{opacity:0;pointer-events:none}
   .proj-foot{text-align:center;margin-top:3rem}
+  @media (prefers-reduced-motion:reduce){.proj-row{scroll-behavior:auto}}
 
   /* Process */
-  .process{background:var(--cream)}
+  .process{background:var(--white)}
   .process-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:4rem;align-items:center}
   .process h2{font-size:clamp(2rem,3vw,2.6rem);margin-bottom:1rem}
   .process-intro p{color:var(--muted);margin-bottom:2.4rem;font-size:.95rem}
@@ -194,14 +192,6 @@
   .logo-item:hover img{filter:none;opacity:1}
   @keyframes logo-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
   @media (prefers-reduced-motion:reduce){.logo-track{animation:none}}
-
-  /* Media */
-  .media{background:var(--cream)}
-  .media-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
-  .media-item{position:relative;height:300px;overflow:hidden}
-  .media-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
-  .media-item:hover img{transform:scale(1.05)}
-  .media-item figcaption{position:absolute;left:0;right:0;bottom:0;padding:1rem 1.2rem;background:linear-gradient(to top,rgba(6,20,47,.92),transparent);color:#fff;font-size:.85rem;letter-spacing:.06em}
 
   /* Contact (navy) */
   .contact{background:var(--navy-d);color:#fff}
@@ -262,22 +252,20 @@
   @media (max-width:900px){
     .header-bar{padding:1.2rem 5%}
     .logo{height:46px}
-    .nav-links,.nav-cta{display:none}
+    .nav-links{display:none}
     .burger{display:flex}
     .nav-links.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--navy);padding:1.6rem 5%;gap:1.2rem;align-items:flex-start}
     .hero-content{transform:translateY(-40%)}
     .ctrl{right:5%;bottom:1.8rem}
     .dots{right:auto;left:50%;transform:translateX(-50%);bottom:5.6rem}
-    .slide-name{bottom:2.9rem;left:calc(5% + 50px);font-size:.66rem}
-    .scroll-cue{display:none}
-    .services-top,.process-grid,.contact-grid,.about-grid{grid-template-columns:1fr;gap:2.5rem}
+    .slide-name{bottom:2.9rem;font-size:.66rem}
+    .process-grid,.contact-grid,.about-grid{grid-template-columns:1fr;gap:2.5rem}
     .about-img{padding:64px 7% 0}
     .about-img img{height:300px}
     .about-text{padding:48px 7% 64px}
-    .proj-grid{grid-template-columns:1fr 1fr}
+    .proj{flex-basis:calc((100% - 1.4rem)/2)}
     .steps{grid-template-columns:1fr 1fr;gap:2rem}
     .steps::before{display:none}
-    .media-grid{grid-template-columns:1fr 1fr}
     .foot-grid{grid-template-columns:1fr 1fr}
     .bg-grid{grid-template-columns:1fr 1fr}
   }
@@ -285,9 +273,9 @@
     section{padding:72px 0}
     .stats-grid{grid-template-columns:1fr 1fr}
     .stat:nth-child(3){border-left:none}
-    .svc-grid,.val-grid,.proj-grid,.media-grid,.checks,.foot-grid{grid-template-columns:1fr}
+    .svc-grid,.val-grid,.checks,.foot-grid{grid-template-columns:1fr}
     .svc{border-left:none;border-top:1px solid var(--line)}
-    .proj{height:300px}
+    .proj{height:300px;flex-basis:100%}
     .steps{grid-template-columns:1fr}
     .hero-content .btn{width:100%}
     .side-form{font-size:.66rem;padding:1rem .6rem}
@@ -315,9 +303,7 @@
       <li><a href="#services">Services</a></li>
       <li><a href="#biadago" class="nav-bg">BIADAGO</a></li>
       <li><a href="#projects">Projects</a></li>
-      <li><a href="#process">Process</a></li>
       <li><a href="#contact">Contact</a></li>
-      <li><a class="nav-cta" href="#contact">Get a consultation</a></li>
     </ul>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </header>
@@ -325,14 +311,11 @@
   <div class="hero-content hero-intro" id="heroIntro">
     <div class="container">
       <h1>Building Visions. Delivering Excellence.</h1>
-      <p class="hero-sub">Driven by quality, innovation, and technical excellence.</p>
       <p class="hero-tag">Your Vision. Our Construction Expertise.</p>
       <p class="hero-tag-sub">From concept to completion, we deliver integrated construction and engineering solutions built to last.</p>
       <a href="#projects" class="btn btn-lime">Explore Our Projects &rarr;</a>
     </div>
   </div>
-
-  <div class="scroll-cue" aria-hidden="true"></div>
 
   <div class="dots" id="dots">
     <button class="on" aria-label="Slide 1"></button>
@@ -370,7 +353,7 @@
       <p class="about-lead">Engineering progress through quality, innovation and commitment.</p>
       <p>BIADA Group delivers reliable construction and engineering solutions, from structural works to complete building and finishing projects. Our teams combine technical expertise with professional management, with quality, safety and efficiency at the centre of every job.</p>
       <p>We build lasting value for our clients and contribute to the development of the communities we work in.</p>
-      <a href="#contact" class="btn btn-lime" style="align-self:flex-start">Work with us &rarr;</a>
+      <a href="about.html" class="btn btn-lime" style="align-self:flex-start">About us &rarr;</a>
     </div>
   </div>
 </section>
@@ -378,16 +361,11 @@
 <!-- SERVICES -->
 <section class="services" id="services">
   <div class="container">
-    <div class="services-top reveal">
-      <div>
-        <span class="kicker">Our Sectors</span>
-        <h2>From Foundation<br>to Handover</h2>
-        <span class="rule"></span>
-      </div>
-      <div>
-        <p>Five core disciplines carry each project from the first structural element to final handover. Each one is planned, supervised and reported against the same quality standard.</p>
-        <a href="#contact" class="link-arrow">Discuss your project &rarr;</a>
-      </div>
+    <div class="section-head reveal">
+      <span class="kicker">Our Sectors</span>
+      <h2>From Foundation<br>to Handover</h2>
+      <span class="rule"></span>
+      <p style="margin-top:1.2rem">Five core disciplines carry each project from the first structural element to final handover. Each one is planned, supervised and reported against the same quality standard.</p>
     </div>
     <div class="svc-grid">
       <div class="svc reveal">
@@ -447,34 +425,38 @@
       <span class="rule"></span>
       <p style="margin-top:1.2rem">An overview of our current and completed developments.</p>
     </div>
-    <div class="proj-grid">
-      <a class="proj reveal" href="#projects">
-        <img src="images/project-a-al-fakher.jpg" alt="Al-Fakhir Residential Towers">
-        <span class="badge">In Progress</span>
-        <div class="proj-info"><h3>Al-Fakhir Residential Towers</h3><span>Baghdad, Iraq</span></div>
-      </a>
-      <a class="proj reveal" href="#projects">
-        <img src="images/project-b-qaiwan-heights.jpg" alt="Qaiwan Heights">
-        <span class="badge done">Completed</span>
-        <div class="proj-info"><h3>Qaiwan Heights</h3><span>Sulaimani, Iraq</span></div>
-      </a>
-      <a class="proj reveal" href="#projects">
-        <img src="images/project-d-abasly.jpg" alt="Abasly Towers">
-        <span class="badge">In Progress</span>
-        <div class="proj-info"><h3>Abasly Towers</h3><span>Baghdad, Iraq</span></div>
-      </a>
-      <a class="proj reveal" href="#projects">
-        <img src="images/project-c-al-rawan.jpg" alt="Al Rawan Complex">
-        <span class="badge">In Progress</span>
-        <div class="proj-info"><h3>Al Rawan Complex</h3><span>Baghdad, Iraq</span></div>
-      </a>
-      <a class="proj reveal" href="#projects">
-        <img src="images/project-e-al-mansor.jpg" alt="Millnuim Project">
-        <span class="badge">In Progress</span>
-        <div class="proj-info"><h3>Millnuim Project</h3><span>Baghdad, Iraq</span></div>
-      </a>
+    <div class="proj-slider reveal">
+      <div class="proj-row" id="projRow">
+        <a class="proj" href="#projects">
+          <img src="images/project-a-al-fakher.jpg" alt="Al-Fakhir Residential Towers">
+          <span class="badge">In Progress</span>
+          <div class="proj-info"><h3>Al-Fakhir Residential Towers</h3><span>Baghdad, Iraq</span></div>
+        </a>
+        <a class="proj" href="#projects">
+          <img src="images/project-b-qaiwan-heights.jpg" alt="Qaiwan Heights">
+          <span class="badge done">Completed</span>
+          <div class="proj-info"><h3>Qaiwan Heights</h3><span>Sulaimani, Iraq</span></div>
+        </a>
+        <a class="proj" href="#projects">
+          <img src="images/project-d-abasly.jpg" alt="Abasly Towers">
+          <span class="badge done">Completed</span>
+          <div class="proj-info"><h3>Abasly Towers</h3><span>Baghdad, Iraq</span></div>
+        </a>
+        <a class="proj" href="#projects">
+          <img src="images/project-c-al-rawan.jpg" alt="Al Rawan Complex">
+          <span class="badge done">Completed</span>
+          <div class="proj-info"><h3>Al Rawan Complex</h3><span>Baghdad, Iraq</span></div>
+        </a>
+        <a class="proj" href="#projects">
+          <img src="images/project-e-al-mansor.jpg" alt="Millnuim Project">
+          <span class="badge">In Progress</span>
+          <div class="proj-info"><h3>Millnuim Project</h3><span>Baghdad, Iraq</span></div>
+        </a>
+      </div>
+      <button class="proj-nav prev" id="projPrev" type="button" aria-label="Previous projects">&#8249;</button>
+      <button class="proj-nav next" id="projNext" type="button" aria-label="Next projects">&#8250;</button>
     </div>
-    <div class="proj-foot reveal"><a href="#contact" class="link-arrow">Start a project with us &rarr;</a></div>
+    <div class="proj-foot reveal"><a href="projects.html" class="btn btn-lime">View all projects &rarr;</a></div>
   </div>
 </section>
 
@@ -522,8 +504,8 @@
 <section class="clients" id="clients">
   <div class="container">
     <div class="section-head">
-      <span class="kicker">Our Partners</span>
-      <h2>Companies We Work For</h2>
+      <span class="kicker">Our Clients</span>
+      <h2>Building Strong Relationships. Delivering Together.</h2>
       <span class="rule"></span>
     </div>
   </div>
@@ -537,23 +519,6 @@
       <div class="logo-item"><img src="images/client-6.png" alt="Client 6 logo"></div>
       <div class="logo-item"><img src="images/client-7.png" alt="Client 7 logo"></div>
       <div class="logo-item"><img src="images/client-8.png" alt="Client 8 logo"></div>
-    </div>
-  </div>
-</section>
-
-<!-- MEDIA -->
-<section class="media" id="media">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="kicker">Media</span>
-      <h2>Site Gallery</h2>
-      <span class="rule"></span>
-      <p style="margin-top:1.2rem">Recent progress from our sites.</p>
-    </div>
-    <div class="media-grid">
-      <figure class="media-item reveal"><img src="images/sector-structure.jpg" alt="Structural works"><figcaption>Structural works</figcaption></figure>
-      <figure class="media-item reveal"><img src="images/sector-finishing.jpg" alt="Finishing works"><figcaption>Finishing works</figcaption></figure>
-      <figure class="media-item reveal"><img src="images/sector-mep.jpg" alt="Mechanical, electrical and plumbing works"><figcaption>Mechanical (MEP)</figcaption></figure>
     </div>
   </div>
 </section>
@@ -591,7 +556,7 @@
         <a href="#home" class="foot-logo"><img class="logo" src="images/biada-logo.png" alt="BIADA Construction logo"></a>
         <p>Building with Purpose. Delivering with Excellence.</p>
       </div>
-      <div><h4>Company</h4><ul><li><a href="#about">About us</a></li><li><a href="#values">Core values</a></li><li><a href="#process">Our process</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#about">About us</a></li><li><a href="#values">Core values</a></li><li><a href="#contact">Contact</a></li></ul></div>
       <div><h4>Services</h4><ul><li><a href="#services">Structure</a></li><li><a href="#services">Finishing</a></li><li><a href="#services">Mechanical (MEP)</a></li><li><a href="#services">Interior Design</a></li><li><a href="#biadago">BIADAGO</a></li></ul></div>
       <div><h4>Get in touch</h4><ul><li>+90 216 606 6490</li><li>info@biadagroup.com</li><li><a href="https://www.biadagroup.com" target="_blank" rel="noopener">biadagroup.com</a></li></ul></div>
     </div>
@@ -648,6 +613,24 @@
   document.getElementById('prev').addEventListener('click', () => { show(idx - 1); start(); });
   dots.forEach((d, n) => d.addEventListener('click', () => { show(n); start(); }));
   start();
+
+  // Project slider: move one card at a time, hide the arrow at each end
+  const projRow = document.getElementById('projRow');
+  const projPrev = document.getElementById('projPrev');
+  const projNext = document.getElementById('projNext');
+  function slideProjects(dir){
+    const step = projRow.children[1].offsetLeft - projRow.children[0].offsetLeft;
+    projRow.scrollTo({ left: (Math.round(projRow.scrollLeft / step) + dir) * step });
+  }
+  function updateProjNav(){
+    projPrev.disabled = projRow.scrollLeft <= 2;
+    projNext.disabled = projRow.scrollLeft >= projRow.scrollWidth - projRow.clientWidth - 2;
+  }
+  projPrev.addEventListener('click', () => slideProjects(-1));
+  projNext.addEventListener('click', () => slideProjects(1));
+  projRow.addEventListener('scroll', updateProjNav);
+  window.addEventListener('resize', updateProjNav);
+  updateProjNav();
 
   // Mobile menu
   const burger = document.getElementById('burger');
